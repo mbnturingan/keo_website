@@ -84,7 +84,7 @@ a{color:inherit}
 .top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 @media (min-width:760px){.top nav{display:flex}}
 
-.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;padding:120px 0 0;min-height:640px;background:linear-gradient(180deg,rgba(11,33,28,.68),rgba(15,42,36,.28) 48%,rgba(10,26,22,.6)),url("photos/angkor-wat.webp") center 48%/cover no-repeat}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;padding:120px 0 0;min-height:640px;background-color:#0b211c;background-image:linear-gradient(180deg,rgba(11,33,28,.68),rgba(15,42,36,.28) 48%,rgba(10,26,22,.6)),url("photos/angkor-wat.webp");background-position:0 0,center 48%;background-size:auto,cover;background-repeat:no-repeat}
 .hero .wrap{position:relative;z-index:2}
 .hello{font:600 1.1rem var(--khmer);color:var(--sun);display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
 .hello small{font:500 .8rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.7}
@@ -93,6 +93,7 @@ a{color:inherit}
 .hero p.lede{max-width:46ch;font-size:1.15rem;opacity:.92}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero .ground{position:relative;z-index:3;height:46px;background:#0a1a16;margin-top:-2px}
+@media (max-width:759px){.hero{background-image:linear-gradient(180deg,rgba(11,33,28,.52) 0%,rgba(11,33,28,.42) 36%,#0b211c 48%,#0b211c 100%),url("photos/angkor-wat.webp");background-position:0 0,center top;background-size:auto,100% auto}}
 
 .facts{background:#0a1a16;color:#fff;padding:0 0 26px}
 .facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
