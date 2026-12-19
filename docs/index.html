@@ -84,7 +84,7 @@ a{color:inherit}
 .top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 @media (min-width:760px){.top nav{display:flex}}
 
-.hero{position:relative;overflow:hidden;color:#fff;padding:120px 0 0;background:linear-gradient(180deg,#0b211c 0%,#17463a 38%,#b4572f 78%,#f0a030 100%)}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;padding:120px 0 0;min-height:640px;background:linear-gradient(180deg,rgba(11,33,28,.68),rgba(15,42,36,.28) 48%,rgba(10,26,22,.6)),url("photos/angkor-wat.webp") center 48%/cover no-repeat}
 .hero .wrap{position:relative;z-index:2}
 .hello{font:600 1.1rem var(--khmer);color:var(--sun);display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
 .hello small{font:500 .8rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.7}
@@ -92,10 +92,7 @@ a{color:inherit}
 .hero h1 em{font-style:normal;color:var(--sun)}
 .hero p.lede{max-width:46ch;font-size:1.15rem;opacity:.92}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.sun{position:absolute;z-index:1;right:12%;bottom:34px;width:clamp(140px,26vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe29a 0,#ffbd52 55%,#f0a030 100%);box-shadow:0 0 90px 30px rgba(255,190,80,.45)}
-.skyline{position:relative;z-index:3;display:block;width:min(1000px,120%);margin:-30px auto 0;color:#0a1a16;height:auto;max-width:none;transform:translateX(0)}
 .hero .ground{position:relative;z-index:3;height:46px;background:#0a1a16;margin-top:-2px}
-@media (max-width:759px){.skyline{width:150%;margin-left:-25%}.sun{right:8%;bottom:60px}}
 
 .facts{background:#0a1a16;color:#fff;padding:0 0 26px}
 .facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
@@ -228,8 +225,6 @@ footer b{color:#fff;font-family:var(--display)}
       <a class="btn btn-ghost" href="#tours">See the tours</a>
     </div>
   </div>
-  <div class="sun" aria-hidden="true"></div>
-  <svg class="skyline" viewBox="0 0 400 200" role="img" aria-label="Angkor Wat silhouette at sunrise"><use href="#s-towers"/></svg>
   <div class="ground"></div>
 </section>
 
