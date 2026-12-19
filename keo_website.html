@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siem Reap taxi and tours</title>
+<meta name="claude:search" content="Draft one-page website for a private driver in Siem Reap, Cambodia. Visitors browse temple tours and transfers by 7-seat car, see sample prices, and send a pre-filled booking message by WhatsApp, Telegram or email. Dark jungle-green and sunrise-gold look with an Angkor Wat silhouette. Similar to a tourist taxi and tour landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+Khmer:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Plan: night jungle green + sunrise gold, one dark hero then light paper sections.
+   Layout: single column on phones, 2-3 col grids on desktop, sticky contact bar on mobile. */
+:root{
+  --night:#0f2a24; --night-2:#173a31; --sun:#f0a030; --lotus:#d6457a;
+  --paper:#f4f2ea; --card:#fffdf8; --ink:#14231f; --muted:#5a6a64; --line:#dcd8c9;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;
+  --khmer:'Noto Sans Khmer','Khmer OS',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem var(--body);padding:.85rem 1.25rem;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;min-height:48px}
+.btn-sun{background:var(--sun);color:#1b1305}
+.btn-sun:hover{background:#ffb445}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-dark{background:var(--night);color:#fff}
+.btn-dark:hover{background:var(--night-2)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Scene art shared by cards (swap for real photos, see notes in the script) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-towers" viewBox="0 0 400 200">
+      <g fill="currentColor">
+        <path d="M200 20c10 30 26 50 26 90v40h-52v-40c0-40 16-60 26-90z"/>
+        <path d="M130 70c7 20 18 34 18 62v18h-36v-18c0-28 11-42 18-62z"/>
+        <path d="M270 70c7 20 18 34 18 62v18h-36v-18c0-28 11-42 18-62z"/>
+        <path d="M75 105c5 14 12 24 12 42v10H63v-10c0-18 7-28 12-42z"/>
+        <path d="M325 105c5 14 12 24 12 42v10h-24v-10c0-18 7-28 12-42z"/>
+        <rect x="40" y="150" width="320" height="14"/><rect x="20" y="164" width="360" height="36"/>
+      </g>
+    </symbol>
+    <symbol id="s-face" viewBox="0 0 400 200">
+      <g fill="currentColor"><rect x="120" y="60" width="160" height="140"/><path d="M200 8c22 0 40 20 40 46v20h-80V54c0-26 18-46 40-46z"/><path d="M130 60c0-18 12-32 26-32v32zM270 60c0-18-12-32-26-32v32z"/><rect x="100" y="120" width="200" height="12" opacity=".6"/></g>
+    </symbol>
+    <symbol id="s-lake" viewBox="0 0 400 200">
+      <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M10 120q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 30 0"/><path d="M10 152q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 30 0" opacity=".6"/><path d="M10 184q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 30 0" opacity=".35"/></g>
+      <g fill="currentColor"><path d="M150 100h100l-14 22h-72z"/><rect x="190" y="70" width="3" height="30"/><path d="M193 70l30 16h-30z"/></g>
+    </symbol>
+    <symbol id="s-trees" viewBox="0 0 400 200">
+      <g fill="currentColor"><path d="M0 200V120l30-50 25 40 35-70 40 80 30-40 45 60 35-80 40 70 30-30 40 60 50-30v100z"/></g>
+    </symbol>
+    <symbol id="s-road" viewBox="0 0 400 200">
+      <g fill="currentColor"><path d="M170 0h60l110 200H60z" opacity=".5"/><path d="M196 10h8l12 40h-32zM190 70h20l16 50h-52zM182 150h36l22 50h-80z" /></g>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+.top{position:absolute;inset:0 0 auto 0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;flex-direction:column;color:#fff;text-decoration:none;line-height:1.1}
+.brand b{font:800 1.15rem var(--display);letter-spacing:-.01em}
+.brand span{font-size:.8rem;opacity:.75}
+.top .right{display:flex;align-items:center;gap:22px}
+.lang{appearance:none;-webkit-appearance:none;font:700 .9rem var(--body);color:#fff;background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center/10px no-repeat;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:.5rem 2rem .5rem 1rem;min-height:42px;width:auto;cursor:pointer}
+.lang option{color:#14231f;background:#fff}
+.top nav{display:none;gap:22px}
+.top nav a{color:#fff;text-decoration:none;font-weight:500;opacity:.85}
+.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media (min-width:760px){.top nav{display:flex}}
+
+.hero{position:relative;overflow:hidden;color:#fff;padding:120px 0 0;background:linear-gradient(180deg,#0b211c 0%,#17463a 38%,#b4572f 78%,#f0a030 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hello{font:600 1.1rem var(--khmer);color:var(--sun);display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.hello small{font:500 .8rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.7}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:800;margin:14px 0 18px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.lede{max-width:46ch;font-size:1.15rem;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sun{position:absolute;z-index:1;right:12%;bottom:34px;width:clamp(140px,26vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe29a 0,#ffbd52 55%,#f0a030 100%);box-shadow:0 0 90px 30px rgba(255,190,80,.45)}
+.skyline{position:relative;z-index:3;display:block;width:min(1000px,120%);margin:-30px auto 0;color:#0a1a16;height:auto;max-width:none;transform:translateX(0)}
+.hero .ground{position:relative;z-index:3;height:46px;background:#0a1a16;margin-top:-2px}
+@media (max-width:759px){.skyline{width:150%;margin-left:-25%}.sun{right:8%;bottom:60px}}
+
+.facts{background:#0a1a16;color:#fff;padding:0 0 26px}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
+.facts li{display:flex;flex-direction:column;border-left:3px solid var(--sun);padding-left:12px}
+.facts b{font:800 1.5rem var(--display)}
+.facts span{font-size:.9rem;opacity:.75}
+@media (min-width:760px){.facts ul{grid-template-columns:repeat(4,1fr)}}
+
+section.block{padding:72px 0}
+.eyebrow{font:700 .78rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lotus);margin-bottom:10px}
+.block h2{font-size:clamp(2rem,5.5vw,3.3rem);font-weight:800;max-width:18ch}
+.sub{margin-top:14px;max-width:56ch;color:var(--muted)}
+.tag-sample{display:inline-block;font:700 .72rem var(--body);background:#fff2cf;border:1px dashed #d9a21c;color:#6d4b00;padding:3px 9px;border-radius:999px;margin-top:14px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}
+.chip{font:500 .95rem var(--body);padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--night);border-color:var(--night);color:#fff}
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tour{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tour[hidden]{display:none}
+.art{position:relative;aspect-ratio:16/10;background-size:cover;background-position:center;color:rgba(10,26,22,.78);display:flex;align-items:flex-end;overflow:hidden}
+.art svg{position:absolute;inset:auto 0 0 0;width:100%;height:78%}
+.art .ph{position:absolute;top:10px;left:10px;font:700 .68rem var(--body);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.82);color:#1b2b26;padding:3px 8px;border-radius:999px}
+.g-dawn{background:linear-gradient(180deg,#f7c06b,#f08a4b 60%,#d6457a)}
+.g-day{background:linear-gradient(180deg,#bfe3dd,#f3e7b8)}
+.g-water{background:linear-gradient(180deg,#f6d6a0,#7cc1b7)}
+.g-green{background:linear-gradient(180deg,#d6efc1,#5fa77c)}
+.g-dusk{background:linear-gradient(180deg,#8a6bb0,#f08a6b)}
+.g-heat{background:linear-gradient(180deg,#ffd98a,#f08a4b)}
+.tour .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tour h3{font-size:1.4rem;font-weight:800}
+.tour p{color:var(--muted);font-size:.98rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.meta span{font-size:.8rem;font-weight:500;background:#ece9dc;border-radius:999px;padding:2px 10px}
+.price{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price b{font:800 1.5rem var(--display)}
+.price small{color:var(--muted);font-size:.8rem;display:block;margin-top:-4px}
+.pick{font:700 .92rem var(--body);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:.5rem 1rem;cursor:pointer;min-height:42px}
+.pick:hover{background:var(--ink);color:#fff}
+.note{margin-top:22px;padding:14px 16px;border-left:4px solid var(--sun);background:#fbf3df;border-radius:0 10px 10px 0;max-width:70ch;font-size:.95rem}
+
+.sights{background:var(--night);color:#fff}
+.sights .eyebrow{color:var(--sun)}
+.sights .sub{color:rgba(255,255,255,.72)}
+.sights-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}
+.arrows button:hover{background:rgba(255,255,255,.14)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 6px;margin:0 -20px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
+.strip .art{border-radius:16px;aspect-ratio:4/5}
+.strip figcaption{margin-top:10px;font-weight:700}
+.strip figcaption small{display:block;font-weight:400;opacity:.7}
+
+.car{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+@media (min-width:860px){.car{grid-template-columns:1.1fr 1fr;gap:56px}}
+.car .art{border-radius:22px;aspect-ratio:4/3}
+.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"";flex:0 0 20px;height:20px;margin-top:3px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='%231b1305' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.routes{margin-top:34px;overflow-x:auto}
+.routes table{width:100%;border-collapse:collapse;min-width:520px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.routes th,.routes td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.routes th{font:700 .78rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#ece9dc}
+.routes tr:last-child td{border-bottom:0}
+.routes td:last-child{text-align:right;white-space:nowrap}
+.routes td b{font:800 1.15rem var(--display)}
+.routes .pp td{background:#fff6e0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:30px 0 0;display:grid;gap:16px}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--night);color:var(--sun);font:800 1.1rem var(--display);margin-bottom:12px}
+.steps b{display:block;font:800 1.15rem var(--display);margin-bottom:4px}
+.steps span{color:var(--muted);font-size:.97rem}
+
+.book{background:linear-gradient(180deg,var(--paper),#e9e5d6)}
+.bookgrid{display:grid;gap:34px;grid-template-columns:1fr}
+@media (min-width:900px){.bookgrid{grid-template-columns:1fr 1.1fr;gap:56px}}
+.who{display:grid;gap:12px;margin-top:26px}
+.who a,.who div{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}
+.who a:hover{border-color:var(--ink)}
+.who i{font-style:normal;font:700 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:76px;flex:0 0 76px}
+.who span{font-weight:700;word-break:break-all}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+form.card .full{grid-column:1/-1}
+label{font:700 .85rem var(--body);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;font:400 1rem var(--body);padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+textarea{min-height:84px;resize:vertical}
+.send{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:520px){.send{grid-template-columns:repeat(3,1fr)}}
+.send .btn{justify-content:center;width:100%}
+.preview{font-size:.88rem;color:var(--muted);background:#f1eee2;border-radius:10px;padding:12px;white-space:pre-wrap;min-height:60px}
+.toast{font-size:.9rem;font-weight:700;color:#14684d;min-height:1.2em}
+.demo-flag{font-size:.82rem;color:#6d4b00}
+
+footer{background:#0a1a16;color:rgba(255,255,255,.75);padding:36px 0 110px;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--display)}
+
+.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,22,.94);backdrop-filter:blur(8px)}
+.dock .btn{flex:1;justify-content:center;padding:.7rem .5rem}
+@media (min-width:860px){.dock{display:none}footer{padding-bottom:36px}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Siem Reap Driver</b><span>Taxi &amp; private tours</span></a>
+    <div class="right">
+      <nav aria-label="Main">
+        <a href="#tours">Tours</a><a href="#sights">Sights</a><a href="#taxi">Taxi</a><a href="#book">Contact</a>
+      </nav>
+      <select class="lang" id="lang" aria-label="Language" data-noi18n>
+        <option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hello"><span lang="km">សួស្តី</span><small>Welcome to Siem Reap</small></div>
+    <h1>See Angkor with a driver who <em>knows the way.</em></h1>
+    <p class="lede">Private car and tours around Siem Reap. Airport pickup, sunrise at Angkor Wat, and long rides to Phnom Penh. One friendly English-speaking driver, one price per car.</p>
+    <div class="cta">
+      <a class="btn btn-sun" href="#book" data-go="wa">Message on WhatsApp</a>
+      <a class="btn btn-ghost" href="#tours">See the tours</a>
+    </div>
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="skyline" viewBox="0 0 400 200" role="img" aria-label="Angkor Wat silhouette at sunrise"><use href="#s-towers"/></svg>
+  <div class="ground"></div>
+</section>
+
+<section class="facts" aria-label="Why ride with us">
+  <div class="wrap">
+    <ul>
+      <li><b>7 seats</b><span>Air-con car for families and groups</span></li>
+      <li><b>One price</b><span>Per car, not per person</span></li>
+      <li><b>English</b><span>Your driver speaks it and helps as a guide</span></li>
+      <li><b>On time</b><span>Hotel pickup in Siem Reap</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="tours">
+  <div class="wrap">
+    <div class="eyebrow">Private tours from Siem Reap</div>
+    <h2>Pick a day, we handle the roads.</h2>
+    <p class="sub">Every tour starts at your hotel. Stop as long as you like at each temple. Change the plan on the day if the weather or your energy changes.</p>
+    <span class="tag-sample">Sample prices and times. Replace with the real ones.</span>
+
+    <div class="chips" role="group" aria-label="Filter tours">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="temples" aria-pressed="false">Temples</button>
+      <button class="chip" type="button" data-f="nature" aria-pressed="false">Nature and village</button>
+      <button class="chip" type="button" data-f="far" aria-pressed="false">Far day trips</button>
+    </div>
+
+    <div class="grid" id="tourGrid"></div>
+
+    <p class="note"><b>Good to know:</b> The Angkor pass is not included. It is bought at the ticket center on the way (1 day, 3 days or 7 days). Wear covered shoulders and knees at temples.</p>
+  </div>
+</section>
+
+<section class="block sights" id="sights">
+  <div class="wrap">
+    <div class="sights-head">
+      <div>
+        <div class="eyebrow">What you will see</div>
+        <h2>Stone, water and jungle.</h2>
+        <p class="sub">A few of the places we visit most. Swipe through.</p>
+      </div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Previous photo">&#8592;</button>
+        <button type="button" id="next" aria-label="Next photo">&#8594;</button>
+      </div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery of sights"></div>
+  </div>
+</section>
+
+<section class="block" id="taxi">
+  <div class="wrap">
+    <div class="car">
+      <div class="art g-day" role="img" aria-label="Photo of the car goes here">
+        <span class="ph">Photo of the car</span>
+        <svg viewBox="0 0 400 200" aria-hidden="true" style="height:70%"><use href="#s-road"/></svg>
+      </div>
+      <div>
+        <div class="eyebrow">Taxi and transfers</div>
+        <h2>Room for 7, and your bags.</h2>
+        <p class="sub">A clean air-con car with space for seven people and luggage. Good for big families, friends travelling together, and anyone who wants one driver for the whole trip.</p>
+        <ul class="checks">
+          <li>Airport pickup with your name on a sign</li>
+          <li>Free bottled water and phone charging</li>
+          <li>Stops on the road to Phnom Penh for food, photos and toilets</li>
+          <li>Child seat on request</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="routes" role="region" aria-label="Taxi prices" tabindex="0">
+      <table>
+        <thead><tr><th>Route</th><th>Time</th><th>Per car (1 to 7 people)</th></tr></thead>
+        <tbody id="routeBody"></tbody>
+      </table>
+    </div>
+    <span class="tag-sample">Sample prices and times. Replace with the real ones.</span>
+  </div>
+</section>
+
+<section class="block book" id="book">
+  <div class="wrap">
+    <div class="eyebrow">Book a ride</div>
+    <h2>Send a message. Get a reply fast.</h2>
+    <p class="sub">There is no payment on this site. Tell us what you want, we confirm the price and time by message, and you pay the driver in cash or USD on the day.</p>
+
+    <ol class="steps">
+      <li><b>Send your plan</b><span>Pick a tour or route, your date and how many people.</span></li>
+      <li><b>We confirm</b><span>You get the final price and pickup time in a few hours.</span></li>
+      <li><b>Meet your driver</b><span>He waits at your hotel or at arrivals.</span></li>
+    </ol>
+
+    <div class="bookgrid" style="margin-top:44px">
+      <div>
+        <h3 style="font-size:1.7rem">Talk to the driver</h3>
+        <div class="who">
+          <a href="#" id="lnkWa"><i>WhatsApp</i><span id="txtWa"></span></a>
+          <a href="#" id="lnkTg"><i>Telegram</i><span id="txtTg"></span></a>
+          <a href="#" id="lnkMail"><i>Email</i><span id="txtMail"></span></a>
+          <div><i>Phone</i><span id="txtPhone"></span></div>
+        </div>
+        <p class="demo-flag" style="margin-top:14px">Demo contact details. Set the real ones in the CONFIG block at the bottom of this file.</p>
+      </div>
+
+      <form class="card" id="bookForm" autocomplete="off">
+        <div class="full"><label for="f-trip">What do you need?</label>
+          <select id="f-trip"></select></div>
+        <div><label for="f-date">Date</label><input id="f-date" type="date"></div>
+        <div><label for="f-pax">People</label>
+          <select id="f-pax"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+        <div class="full"><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="e.g. Anna"></div>
+        <div class="full"><label for="f-place">Pickup place</label><input id="f-place" type="text" placeholder="Hotel name or flight number"></div>
+        <div class="full"><label for="f-note">Anything else</label><textarea id="f-note" placeholder="Child seat, late arrival, languages..."></textarea></div>
+        <div class="full"><label>Your message</label><div class="preview" id="preview" aria-live="polite"></div><p class="demo-flag" style="margin-top:6px;color:var(--muted)">Sent in English so the driver can read it.</p></div>
+        <div class="full send">
+          <a class="btn btn-sun" id="sendWa" href="#">WhatsApp</a>
+          <a class="btn btn-dark" id="sendTg" href="#">Telegram</a>
+          <a class="btn btn-line" id="sendMail" href="#">Email</a>
+        </div>
+        <div class="full"><button class="btn btn-line" type="button" id="copyBtn" style="width:100%;justify-content:center">Copy message</button></div>
+        <div class="full toast" id="toast" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Siem Reap Driver</b><br>Taxi &amp; private tours · Siem Reap, Cambodia</div>
+    <div>Open every day, early sunrise pickups too.<br><span id="footContact"></span></div>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Quick contact">
+  <a class="btn btn-sun" href="#" data-go="wa">WhatsApp</a>
+  <a class="btn btn-ghost" href="#book">Book a ride</a>
+</div>
+
+<script>
+/* ==== CONFIG: put the real details here ==== */
+const CONFIG = {
+  driver: "the driver",
+  whatsapp: "85500000000",        // country code + number, no + or spaces
+  telegram: "your_username",      // without @
+  email: "hello@example.com",
+  phoneText: "+855 00 000 000"
+};
+
+/* ==== CONTENT: edit tours and routes here ====
+   To use real photos, add  photo:"photos/angkor-wat.jpg"  to a tour or sight.
+   The picture replaces the colour scene automatically. */
+const TOURS = [
+  {id:"sunrise", cat:"temples", title:"Angkor Wat sunrise", scene:"g-dawn", sym:"s-towers", time:"5:00–11:00", note:"Sunrise over the towers, then breakfast and the small circuit.", price:35},
+  {id:"grand", cat:"temples", title:"Grand circuit", scene:"g-day", sym:"s-face", time:"8:00–16:00", note:"Preah Khan, Neak Pean, Ta Som and East Mebon in one long day.", price:40},
+  {id:"bayon", cat:"temples", title:"Bayon and Ta Prohm", scene:"g-heat", sym:"s-face", time:"8:00–14:00", note:"The smiling faces and the temple held by giant tree roots.", price:38},
+  {id:"srei", cat:"nature", title:"Banteay Srei and countryside", scene:"g-green", sym:"s-trees", time:"8:00–15:00", note:"Pink sandstone carvings, a landmine museum and rice-field villages.", price:48},
+  {id:"tonle", cat:"nature", title:"Tonle Sap floating village", scene:"g-water", sym:"s-lake", time:"13:00–18:00", note:"A boat ride through stilt houses, ending with sunset on the lake.", price:42},
+  {id:"kulen", cat:"far", title:"Phnom Kulen waterfall", scene:"g-green", sym:"s-trees", time:"7:00–16:00", note:"Cool jungle air, a river of carved lingas and a swim at the falls.", price:60},
+  {id:"beng", cat:"far", title:"Beng Mealea jungle temple", scene:"g-dusk", sym:"s-trees", time:"7:00–16:00", note:"A huge temple left half-fallen in the forest. Great for exploring.", price:65}
+];
+const SIGHTS = [
+  {name:"Angkor Wat", sub:"Sunrise, 5:15 am", scene:"g-dawn", sym:"s-towers"},
+  {name:"Bayon", sub:"216 stone faces", scene:"g-heat", sym:"s-face"},
+  {name:"Ta Prohm", sub:"Roots and ruins", scene:"g-green", sym:"s-trees"},
+  {name:"Tonle Sap", sub:"Floating village", scene:"g-water", sym:"s-lake"},
+  {name:"Banteay Srei", sub:"Pink sandstone", scene:"g-dusk", sym:"s-towers"},
+  {name:"Phnom Kulen", sub:"Waterfall and river", scene:"g-green", sym:"s-trees"}
+];
+const ROUTES = [
+  {id:"airport", name:"Siem Reap airport to hotel", time:"45–60 min", price:25},
+  {id:"town", name:"Hotel to Siem Reap bus station or Pub Street", time:"10–15 min", price:5},
+  {id:"pp", name:"Siem Reap to Phnom Penh", time:"5.5–6 hours", price:100, pp:true},
+  {id:"btb", name:"Siem Reap to Battambang", time:"3 hours", price:75},
+  {id:"border", name:"Siem Reap to Poipet (Thai border)", time:"2.5 hours", price:70}
+];
+
+/* ==== Rendering ==== */
+const $ = id => document.getElementById(id);
+const scene = (t, cls) => {
+  const style = t.photo ? ` style="background-image:url('${t.photo}')"` : "";
+  const svg = t.photo ? "" : `<svg viewBox="0 0 400 200" aria-hidden="true"><use href="#${t.sym}"/></svg>`;
+  const ph = t.photo ? "" : `<span class="ph">Photo here</span>`;
+  return `<div class="art ${t.scene}"${style} role="img" aria-label="${t.title || t.name}">${ph}${svg}</div>`;
+};
+
+$("tourGrid").innerHTML = TOURS.map(t => `
+  <article class="tour" data-cat="${t.cat}">
+    ${scene(t)}
+    <div class="body">
+      <h3>${t.title}</h3>
+      <div class="meta"><span>${t.time}</span><span>Up to 7 people</span></div>
+      <p>${t.note}</p>
+      <div class="price">
+        <div><b>$${t.price}</b><small>per car</small></div>
+        <button class="pick" type="button" data-pick="${t.id}">Ask about this</button>
+      </div>
+    </div>
+  </article>`).join("");
+
+$("strip").innerHTML = SIGHTS.map(s => `
+  <figure>${scene(s)}<figcaption>${s.name}<small>${s.sub}</small></figcaption></figure>`).join("");
+
+$("routeBody").innerHTML = ROUTES.map(r => `
+  <tr class="${r.pp ? "pp" : ""}"><td>${r.name}</td><td>${r.time}</td><td><b>$${r.price}</b></td></tr>`).join("");
+
+$("f-trip").innerHTML =
+  `<optgroup label="Tours">${TOURS.map(t=>`<option value="${t.id}">${t.title}</option>`).join("")}</optgroup>` +
+  `<optgroup label="Taxi and transfers">${ROUTES.map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</optgroup>` +
+  `<option value="custom">Something else (write below)</option>`;
+
+/* ==== Filter ==== */
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  const f = c.dataset.f;
+  document.querySelectorAll(".tour").forEach(el => el.hidden = !(f === "all" || el.dataset.cat === f));
+}));
+
+/* ==== Gallery arrows ==== */
+const strip = $("strip");
+const step = () => (strip.querySelector("figure")?.offsetWidth || 300) + 16;
+$("prev").onclick = () => strip.scrollBy({left:-step(), behavior:"smooth"});
+$("next").onclick = () => strip.scrollBy({left: step(), behavior:"smooth"});
+strip.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); $("next").click(); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); $("prev").click(); }
+});
+
+/* ==== Contact + message builder ==== */
+$("txtWa").textContent = "+" + CONFIG.whatsapp;
+$("txtTg").textContent = "@" + CONFIG.telegram;
+$("txtMail").textContent = CONFIG.email;
+$("txtPhone").textContent = CONFIG.phoneText;
+$("footContact").textContent = CONFIG.phoneText + " · " + CONFIG.email;
+$("lnkTg").href = "https://t.me/" + CONFIG.telegram;
+$("lnkMail").href = "mailto:" + CONFIG.email;
+
+const waBase = "https://wa.me/" + CONFIG.whatsapp;
+document.querySelectorAll('[data-go="wa"]').forEach(a => a.href = waBase);
+$("lnkWa").href = waBase;
+
+const tripLabel = id => {
+  const t = TOURS.find(x => x.id === id), r = ROUTES.find(x => x.id === id);
+  return t ? t.title + " (tour)" : r ? r.name : "A custom trip";
+};
+function buildMessage() {
+  const date = $("f-date").value, name = $("f-name").value.trim(), place = $("f-place").value.trim(), note = $("f-note").value.trim();
+  const lines = [
+    "Hello, I would like to book " + CONFIG.driver + ".",
+    "Trip: " + tripLabel($("f-trip").value),
+    "Date: " + (date || "not sure yet"),
+    "People: " + $("f-pax").value,
+    place ? "Pickup: " + place : "",
+    note ? "Note: " + note : "",
+    $("lang").value !== "en" ? "Guest language: " + $("lang").selectedOptions[0].textContent : "",
+    name ? "Name: " + name : ""
+  ].filter(Boolean);
+  return lines.join("\n");
+}
+function refresh() {
+  const m = buildMessage();
+  $("preview").textContent = m;
+  $("sendWa").href = waBase + "?text=" + encodeURIComponent(m);
+  $("sendMail").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Booking request: " + tripLabel($("f-trip").value)) + "&body=" + encodeURIComponent(m);
+  $("sendTg").href = "https://t.me/" + CONFIG.telegram;
+}
+document.querySelectorAll("#bookForm input, #bookForm select, #bookForm textarea").forEach(el => {
+  el.addEventListener("input", refresh); el.addEventListener("change", refresh);
+});
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+  $("f-trip").value = b.dataset.pick; refresh();
+  $("book").scrollIntoView({behavior:"smooth"});
+}));
+const d = new Date(); d.setDate(d.getDate() + 1);
+$("f-date").min = new Date().toISOString().slice(0,10);
+refresh();
+
+async function copyMsg() {
+  const m = buildMessage();
+  try { await navigator.clipboard.writeText(m); $("toast").textContent = T("Message copied. Paste it into your chat."); return true; }
+  catch (e) { $("toast").textContent = T("Could not copy. Select the message above and copy it."); return false; }
+}
+$("copyBtn").addEventListener("click", copyMsg);
+$("sendTg").addEventListener("click", () => { copyMsg(); });
+
+/* ==== Languages: rows are [English, French, German, Spanish, Italian] ====
+   Any English text on the page that matches a row is swapped. To add a language,
+   add a code to LANGS, an <option> in the header, and one more column per row. */
+const LANGS = ["en","fr","de","es","it"];
+const ROWS = [
+["Taxi & private tours","Taxi et circuits privés","Taxi & private Touren","Taxi y tours privados","Taxi e tour privati"],
+["Tours","Circuits","Touren","Tours","Tour"],
+["Sights","Sites","Sehenswürdigkeiten","Lugares","Luoghi"],
+["Contact","Contact","Kontakt","Contacto","Contatti"],
+["Welcome to Siem Reap","Bienvenue à Siem Reap","Willkommen in Siem Reap","Bienvenido a Siem Reap","Benvenuti a Siem Reap"],
+["See Angkor with a driver who","Découvrez Angkor avec un chauffeur qui","Erleben Sie Angkor mit einem Fahrer, der","Descubre Angkor con un conductor que","Scopri Angkor con un autista che"],
+["knows the way.","connaît la route.","den Weg kennt.","conoce el camino.","conosce la strada."],
+["Private car and tours around Siem Reap. Airport pickup, sunrise at Angkor Wat, and long rides to Phnom Penh. One friendly English-speaking driver, one price per car.",
+ "Voiture privée et circuits autour de Siem Reap. Accueil à l'aéroport, lever du soleil à Angkor Wat et longs trajets jusqu'à Phnom Penh. Un chauffeur sympathique parlant anglais, un prix par voiture.",
+ "Privatwagen und Touren rund um Siem Reap. Flughafenabholung, Sonnenaufgang am Angkor Wat und lange Fahrten nach Phnom Penh. Ein freundlicher englischsprachiger Fahrer, ein Preis pro Auto.",
+ "Coche privado y tours por Siem Reap. Recogida en el aeropuerto, amanecer en Angkor Wat y viajes largos a Phnom Penh. Un conductor simpático que habla inglés, un precio por coche.",
+ "Auto privata e tour intorno a Siem Reap. Transfer dall'aeroporto, alba ad Angkor Wat e lunghi viaggi fino a Phnom Penh. Un autista simpatico che parla inglese, un prezzo per auto."],
+["Message on WhatsApp","Écrire sur WhatsApp","Per WhatsApp schreiben","Escribir por WhatsApp","Scrivi su WhatsApp"],
+["See the tours","Voir les circuits","Touren ansehen","Ver los tours","Vedi i tour"],
+["7 seats","7 places","7 Sitzplätze","7 plazas","7 posti"],
+["Air-con car for families and groups","Voiture climatisée pour familles et groupes","Klimatisiertes Auto für Familien und Gruppen","Coche con aire acondicionado para familias y grupos","Auto con aria condizionata per famiglie e gruppi"],
+["One price","Prix unique","Ein Preis","Un solo precio","Un solo prezzo"],
+["Per car, not per person","Par voiture, pas par personne","Pro Auto, nicht pro Person","Por coche, no por persona","Per auto, non a persona"],
+["English","Anglais","Englisch","Inglés","Inglese"],
+["Your driver speaks it and helps as a guide","Votre chauffeur le parle et vous guide","Ihr Fahrer spricht es und hilft als Guide","Tu conductor lo habla y te ayuda como guía","Il tuo autista lo parla e fa anche da guida"],
+["On time","À l'heure","Pünktlich","Puntual","Puntuale"],
+["Hotel pickup in Siem Reap","Prise en charge à votre hôtel à Siem Reap","Abholung am Hotel in Siem Reap","Recogida en tu hotel en Siem Reap","Ritiro al tuo hotel a Siem Reap"],
+["Private tours from Siem Reap","Circuits privés depuis Siem Reap","Private Touren ab Siem Reap","Tours privados desde Siem Reap","Tour privati da Siem Reap"],
+["Pick a day, we handle the roads.","Choisissez un jour, on gère la route.","Sie wählen den Tag, wir kümmern uns um die Straße.","Elige un día, nosotros nos encargamos de la carretera.","Scegli il giorno, alla strada pensiamo noi."],
+["Every tour starts at your hotel. Stop as long as you like at each temple. Change the plan on the day if the weather or your energy changes.",
+ "Chaque circuit part de votre hôtel. Restez autant que vous voulez à chaque temple. Changez le programme le jour même si la météo ou votre énergie change.",
+ "Jede Tour beginnt an Ihrem Hotel. Bleiben Sie an jedem Tempel so lange Sie möchten. Ändern Sie den Plan spontan, wenn sich Wetter oder Ihre Energie ändern.",
+ "Cada tour sale de tu hotel. Quédate en cada templo todo el tiempo que quieras. Cambia el plan sobre la marcha si cambian el clima o tus ganas.",
+ "Ogni tour parte dal tuo hotel. Fermati in ogni tempio quanto vuoi. Cambia programma durante la giornata se cambiano il meteo o la tua energia."],
+["All","Tous","Alle","Todos","Tutti"],
+["Temples","Temples","Tempel","Templos","Templi"],
+["Nature and village","Nature et village","Natur und Dorfleben","Naturaleza y pueblos","Natura e villaggi"],
+["Far day trips","Excursions lointaines","Weite Tagesausflüge","Excursiones lejanas","Gite lontane"],
+["Good to know:","À savoir :","Gut zu wissen:","Conviene saber:","Da sapere:"],
+["The Angkor pass is not included. It is bought at the ticket center on the way (1 day, 3 days or 7 days). Wear covered shoulders and knees at temples.",
+ "Le pass Angkor n'est pas inclus. Il s'achète au centre de billetterie en chemin (1 jour, 3 jours ou 7 jours). Épaules et genoux couverts dans les temples.",
+ "Das Angkor-Ticket ist nicht inbegriffen. Es wird unterwegs im Ticketcenter gekauft (1, 3 oder 7 Tage). In den Tempeln bitte Schultern und Knie bedecken.",
+ "El pase de Angkor no está incluido. Se compra en el centro de venta de entradas por el camino (1, 3 o 7 días). En los templos hay que cubrir hombros y rodillas.",
+ "Il pass di Angkor non è incluso. Si acquista al centro biglietti lungo la strada (1, 3 o 7 giorni). Nei templi servono spalle e ginocchia coperte."],
+["What you will see","Ce que vous verrez","Was Sie sehen werden","Lo que verás","Cosa vedrai"],
+["Stone, water and jungle.","Pierre, eau et jungle.","Stein, Wasser und Dschungel.","Piedra, agua y selva.","Pietra, acqua e giungla."],
+["A few of the places we visit most. Swipe through.","Quelques-uns des lieux que nous visitons le plus. Faites défiler.","Einige der Orte, die wir am häufigsten besuchen. Einfach wischen.","Algunos de los lugares que más visitamos. Desliza para ver más.","Alcuni dei luoghi che visitiamo più spesso. Scorri per vedere."],
+["Previous photo","Photo précédente","Vorheriges Foto","Foto anterior","Foto precedente"],
+["Next photo","Photo suivante","Nächstes Foto","Foto siguiente","Foto successiva"],
+["Photo gallery of sights","Galerie photo des sites","Fotogalerie der Sehenswürdigkeiten","Galería de fotos de los lugares","Galleria fotografica dei luoghi"],
+["Filter tours","Filtrer les circuits","Touren filtern","Filtrar tours","Filtra i tour"],
+["Taxi prices","Tarifs taxi","Taxipreise","Precios de taxi","Prezzi taxi"],
+["Quick contact","Contact rapide","Schnellkontakt","Contacto rápido","Contatto rapido"],
+["Language","Langue","Sprache","Idioma","Lingua"],
+["Taxi and transfers","Taxi et transferts","Taxi und Transfers","Taxi y traslados","Taxi e transfer"],
+["Room for 7, and your bags.","Place pour 7, et vos bagages.","Platz für 7 und Ihr Gepäck.","Sitio para 7 y tu equipaje.","Posto per 7, e per i bagagli."],
+["A clean air-con car with space for seven people and luggage. Good for big families, friends travelling together, and anyone who wants one driver for the whole trip.",
+ "Une voiture propre et climatisée avec de la place pour sept personnes et les bagages. Idéale pour les grandes familles, les groupes d'amis et tous ceux qui veulent un seul chauffeur pour tout le voyage.",
+ "Ein sauberes, klimatisiertes Auto mit Platz für sieben Personen und Gepäck. Ideal für große Familien, Freundesgruppen und alle, die einen Fahrer für die ganze Reise möchten.",
+ "Un coche limpio con aire acondicionado y espacio para siete personas y equipaje. Ideal para familias grandes, grupos de amigos y quien quiera un solo conductor para todo el viaje.",
+ "Un'auto pulita e con aria condizionata, con posto per sette persone e bagagli. Ideale per famiglie numerose, gruppi di amici e per chi vuole un solo autista per tutto il viaggio."],
+["Airport pickup with your name on a sign","Accueil à l'aéroport avec une pancarte à votre nom","Abholung am Flughafen mit Namensschild","Recogida en el aeropuerto con cartel con tu nombre","Ritiro in aeroporto con cartello col tuo nome"],
+["Free bottled water and phone charging","Eau en bouteille et recharge de téléphone offertes","Kostenloses Wasser und Handy-Ladekabel","Agua embotellada y carga de móvil gratis","Acqua in bottiglia e ricarica del telefono gratis"],
+["Stops on the road to Phnom Penh for food, photos and toilets","Arrêts sur la route de Phnom Penh pour manger, prendre des photos et aller aux toilettes","Stopps auf dem Weg nach Phnom Penh für Essen, Fotos und Toilette","Paradas de camino a Phnom Penh para comer, hacer fotos e ir al baño","Soste lungo la strada per Phnom Penh per mangiare, fare foto e andare in bagno"],
+["Child seat on request","Siège enfant sur demande","Kindersitz auf Anfrage","Silla infantil bajo petición","Seggiolino su richiesta"],
+["Route","Trajet","Strecke","Ruta","Tratta"],
+["Time","Durée","Dauer","Duración","Durata"],
+["Per car (1 to 7 people)","Par voiture (1 à 7 personnes)","Pro Auto (1 bis 7 Personen)","Por coche (1 a 7 personas)","Per auto (da 1 a 7 persone)"],
+["Siem Reap airport to hotel","Aéroport de Siem Reap vers l'hôtel","Flughafen Siem Reap zum Hotel","Aeropuerto de Siem Reap al hotel","Aeroporto di Siem Reap all'hotel"],
+["Hotel to Siem Reap bus station or Pub Street","Hôtel vers la gare routière ou Pub Street","Hotel zum Busbahnhof oder zur Pub Street","Hotel a la estación de autobuses o Pub Street","Hotel alla stazione degli autobus o Pub Street"],
+["Siem Reap to Phnom Penh","Siem Reap – Phnom Penh","Siem Reap nach Phnom Penh","Siem Reap a Phnom Penh","Da Siem Reap a Phnom Penh"],
+["Siem Reap to Battambang","Siem Reap – Battambang","Siem Reap nach Battambang","Siem Reap a Battambang","Da Siem Reap a Battambang"],
+["Siem Reap to Poipet (Thai border)","Siem Reap – Poipet (frontière thaïlandaise)","Siem Reap nach Poipet (thailändische Grenze)","Siem Reap a Poipet (frontera con Tailandia)","Da Siem Reap a Poipet (confine thailandese)"],
+["5.5–6 hours","5,5–6 h","5,5–6 Std.","5,5–6 horas","5,5–6 ore"],
+["3 hours","3 h","3 Std.","3 horas","3 ore"],
+["2.5 hours","2,5 h","2,5 Std.","2,5 horas","2,5 ore"],
+["Book a ride","Réserver un trajet","Fahrt buchen","Reservar un viaje","Prenota un viaggio"],
+["Send a message. Get a reply fast.","Envoyez un message. Réponse rapide.","Schreiben Sie uns. Schnelle Antwort.","Envía un mensaje. Respuesta rápida.","Scrivici. Risposta veloce."],
+["There is no payment on this site. Tell us what you want, we confirm the price and time by message, and you pay the driver in cash or USD on the day.",
+ "Aucun paiement sur ce site. Dites-nous ce que vous voulez, nous confirmons le prix et l'horaire par message, et vous payez le chauffeur en espèces ou en USD le jour même.",
+ "Auf dieser Seite wird nichts bezahlt. Sagen Sie uns, was Sie möchten, wir bestätigen Preis und Zeit per Nachricht, und Sie zahlen am Tag selbst bar oder in USD beim Fahrer.",
+ "En esta web no se paga. Cuéntanos qué quieres, confirmamos el precio y la hora por mensaje y pagas al conductor en efectivo o en USD el mismo día.",
+ "Su questo sito non si paga. Dicci cosa vuoi, confermiamo prezzo e orario via messaggio e paghi l'autista in contanti o in USD il giorno stesso."],
+["Send your plan","Envoyez votre projet","Plan senden","Envía tu plan","Invia il tuo piano"],
+["Pick a tour or route, your date and how many people.","Choisissez un circuit ou un trajet, la date et le nombre de personnes.","Wählen Sie Tour oder Strecke, Datum und Personenzahl.","Elige un tour o ruta, la fecha y cuántas personas sois.","Scegli un tour o una tratta, la data e quante persone siete."],
+["We confirm","Nous confirmons","Wir bestätigen","Confirmamos","Confermiamo"],
+["You get the final price and pickup time in a few hours.","Vous recevez le prix final et l'heure de prise en charge en quelques heures.","Sie erhalten Endpreis und Abholzeit innerhalb weniger Stunden.","Recibes el precio final y la hora de recogida en unas horas.","Ricevi prezzo finale e orario di ritiro in poche ore."],
+["Meet your driver","Retrouvez votre chauffeur","Treffen Sie Ihren Fahrer","Conoce a tu conductor","Incontra il tuo autista"],
+["He waits at your hotel or at arrivals.","Il vous attend à l'hôtel ou à l'arrivée.","Er wartet an Ihrem Hotel oder in der Ankunftshalle.","Te espera en el hotel o en llegadas.","Ti aspetta in hotel o agli arrivi."],
+["Talk to the driver","Parler au chauffeur","Mit dem Fahrer sprechen","Habla con el conductor","Parla con l'autista"],
+["What do you need?","De quoi avez-vous besoin ?","Was brauchen Sie?","¿Qué necesitas?","Di cosa hai bisogno?"],
+["Date","Date","Datum","Fecha","Data"],
+["People","Personnes","Personen","Personas","Persone"],
+["Your name","Votre nom","Ihr Name","Tu nombre","Il tuo nome"],
+["Pickup place","Lieu de prise en charge","Abholort","Lugar de recogida","Luogo di ritiro"],
+["Anything else","Autre chose","Sonstiges","Algo más","Altro"],
+["Your message","Votre message","Ihre Nachricht","Tu mensaje","Il tuo messaggio"],
+["e.g. Anna","ex. Anna","z. B. Anna","p. ej. Anna","es. Anna"],
+["Hotel name or flight number","Nom de l'hôtel ou numéro de vol","Hotelname oder Flugnummer","Nombre del hotel o número de vuelo","Nome dell'hotel o numero del volo"],
+["Child seat, late arrival, languages...","Siège enfant, arrivée tardive, langues...","Kindersitz, späte Ankunft, Sprachen...","Silla infantil, llegada tarde, idiomas...","Seggiolino, arrivo tardivo, lingue..."],
+["Something else (write below)","Autre chose (écrire ci-dessous)","Etwas anderes (unten beschreiben)","Otra cosa (escríbelo abajo)","Altro (scrivilo qui sotto)"],
+["Sent in English so the driver can read it.","Envoyé en anglais pour que le chauffeur puisse le lire.","Wird auf Englisch gesendet, damit der Fahrer es lesen kann.","Se envía en inglés para que el conductor pueda leerlo.","Inviato in inglese così l'autista può leggerlo."],
+["Email","E-mail","E-Mail","Correo","Email"],
+["Phone","Téléphone","Telefon","Teléfono","Telefono"],
+["Copy message","Copier le message","Nachricht kopieren","Copiar mensaje","Copia messaggio"],
+["Taxi & private tours · Siem Reap, Cambodia","Taxi et circuits privés · Siem Reap, Cambodge","Taxi & private Touren · Siem Reap, Kambodscha","Taxi y tours privados · Siem Reap, Camboya","Taxi e tour privati · Siem Reap, Cambogia"],
+["Open every day, early sunrise pickups too.","Ouvert tous les jours, départs avant le lever du soleil possibles.","Täglich geöffnet, auch Abholung zum Sonnenaufgang.","Abierto todos los días, también recogidas al amanecer.","Aperti tutti i giorni, anche ritiri per l'alba."],
+["Message copied. Paste it into your chat.","Message copié. Collez-le dans votre discussion.","Nachricht kopiert. Fügen Sie sie in Ihren Chat ein.","Mensaje copiado. Pégalo en tu chat.","Messaggio copiato. Incollalo nella chat."],
+["Could not copy. Select the message above and copy it.","Copie impossible. Sélectionnez le message ci-dessus et copiez-le.","Kopieren nicht möglich. Markieren Sie die Nachricht oben und kopieren Sie sie.","No se pudo copiar. Selecciona el mensaje de arriba y cópialo.","Copia non riuscita. Seleziona il messaggio qui sopra e copialo."],
+["Angkor Wat sunrise","Lever du soleil à Angkor Wat","Sonnenaufgang am Angkor Wat","Amanecer en Angkor Wat","Alba ad Angkor Wat"],
+["Grand circuit","Grand circuit","Große Tempelrunde","Gran circuito","Grande circuito"],
+["Bayon and Ta Prohm","Bayon et Ta Prohm","Bayon und Ta Prohm","Bayon y Ta Prohm","Bayon e Ta Prohm"],
+["Banteay Srei and countryside","Banteay Srei et campagne","Banteay Srei und Landschaft","Banteay Srei y campo","Banteay Srei e campagna"],
+["Tonle Sap floating village","Village flottant du Tonlé Sap","Schwimmendes Dorf am Tonle Sap","Pueblo flotante del Tonle Sap","Villaggio galleggiante del Tonle Sap"],
+["Phnom Kulen waterfall","Cascade du Phnom Kulen","Wasserfall am Phnom Kulen","Cascada de Phnom Kulen","Cascata di Phnom Kulen"],
+["Beng Mealea jungle temple","Beng Mealea, temple dans la jungle","Beng Mealea, Tempel im Dschungel","Beng Mealea, templo en la selva","Beng Mealea, tempio nella giungla"],
+["Sunrise over the towers, then breakfast and the small circuit.","Lever du soleil sur les tours, puis petit-déjeuner et petit circuit.","Sonnenaufgang über den Türmen, dann Frühstück und die kleine Runde.","Amanecer sobre las torres, luego desayuno y el circuito pequeño.","Alba sulle torri, poi colazione e il piccolo circuito."],
+["Preah Khan, Neak Pean, Ta Som and East Mebon in one long day.","Preah Khan, Neak Pean, Ta Som et l'East Mebon en une longue journée.","Preah Khan, Neak Pean, Ta Som und East Mebon an einem langen Tag.","Preah Khan, Neak Pean, Ta Som y East Mebon en un día largo.","Preah Khan, Neak Pean, Ta Som ed East Mebon in una lunga giornata."],
+["The smiling faces and the temple held by giant tree roots.","Les visages souriants et le temple pris dans d'immenses racines.","Die lächelnden Gesichter und der Tempel in riesigen Baumwurzeln.","Los rostros sonrientes y el templo atrapado por raíces gigantes.","I volti sorridenti e il tempio avvolto da radici giganti."],
+["Pink sandstone carvings, a landmine museum and rice-field villages.","Sculptures en grès rose, un musée des mines et des villages au milieu des rizières.","Rosa Sandsteinreliefs, ein Landminenmuseum und Dörfer zwischen Reisfeldern.","Tallas en arenisca rosa, un museo de minas antipersona y pueblos entre arrozales.","Sculture in arenaria rosa, un museo delle mine antiuomo e villaggi tra le risaie."],
+["A boat ride through stilt houses, ending with sunset on the lake.","Balade en bateau entre les maisons sur pilotis, et coucher de soleil sur le lac.","Bootsfahrt zwischen Pfahlhäusern, zum Abschluss Sonnenuntergang am See.","Paseo en barca entre casas sobre pilotes y atardecer en el lago.","Giro in barca tra le palafitte e tramonto sul lago."],
+["Cool jungle air, a river of carved lingas and a swim at the falls.","Air frais de la jungle, une rivière de lingas sculptés et une baignade sous la cascade.","Kühle Dschungelluft, ein Fluss mit gemeißelten Lingas und ein Bad am Wasserfall.","Aire fresco de selva, un río de lingas tallados y un baño en la cascada.","Aria fresca della giungla, un fiume di lingam scolpiti e un bagno alla cascata."],
+["A huge temple left half-fallen in the forest. Great for exploring.","Un immense temple à moitié effondré dans la forêt. Idéal pour explorer.","Ein riesiger, halb eingestürzter Tempel im Wald. Perfekt zum Erkunden.","Un enorme templo medio derrumbado en el bosque. Ideal para explorar.","Un enorme tempio semicrollato nella foresta. Perfetto da esplorare."],
+["Up to 7 people","Jusqu'à 7 personnes","Bis zu 7 Personen","Hasta 7 personas","Fino a 7 persone"],
+["per car","par voiture","pro Auto","por coche","per auto"],
+["Ask about this","Demander","Anfragen","Consultar","Richiedi"],
+["Sunrise, 5:15 am","Lever du soleil, 5h15","Sonnenaufgang, 5:15 Uhr","Amanecer, 5:15","Alba, ore 5:15"],
+["216 stone faces","216 visages de pierre","216 Steingesichter","216 rostros de piedra","216 volti di pietra"],
+["Roots and ruins","Racines et ruines","Wurzeln und Ruinen","Raíces y ruinas","Radici e rovine"],
+["Floating village","Village flottant","Schwimmendes Dorf","Pueblo flotante","Villaggio galleggiante"],
+["Pink sandstone","Grès rose","Rosa Sandstein","Arenisca rosa","Arenaria rosa"],
+["Waterfall and river","Cascade et rivière","Wasserfall und Fluss","Cascada y río","Cascata e fiume"],
+["Photo here","Photo ici","Foto hier","Foto aquí","Foto qui"],
+["Photo of the car","Photo de la voiture","Foto vom Auto","Foto del coche","Foto dell'auto"]
+];
+const DICT = new Map(ROWS.map(r => [r[0], r]));
+const ATTRS = ["placeholder","aria-label","label"];
+const origText = new WeakMap();
+let LANG = "en";
+
+function T(en) { const r = DICT.get(en); return (r && r[LANGS.indexOf(LANG)]) || en; }
+
+function applyLang(lang) {
+  LANG = lang;
+  const i = LANGS.indexOf(lang);
+  document.documentElement.lang = lang;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    const p = n.parentElement;
+    if (!p || p.closest("script,style,[data-noi18n]")) continue;
+    if (!origText.has(n)) origText.set(n, n.nodeValue);
+    const src = origText.get(n), key = src.trim(), row = DICT.get(key);
+    n.nodeValue = row && i > 0 ? src.replace(key, row[i]) : src;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[label]").forEach(el => {
+    ATTRS.forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      const k = "o" + a.replace("-", "");
+      if (el.dataset[k] === undefined) el.dataset[k] = el.getAttribute(a);
+      const row = DICT.get(el.dataset[k]);
+      el.setAttribute(a, row && i > 0 ? row[i] : el.dataset[k]);
+    });
+  });
+  refresh();
+}
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+const guess = (navigator.language || "en").slice(0, 2).toLowerCase();
+const startLang = LANGS.includes(saved) ? saved : LANGS.includes(guess) ? guess : "en";
+$("lang").value = startLang;
+$("lang").addEventListener("change", () => {
+  applyLang($("lang").value);
+  try { localStorage.setItem("lang", $("lang").value); } catch (e) {}
+});
+applyLang(startLang);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
