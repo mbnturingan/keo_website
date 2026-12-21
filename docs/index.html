@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Draft one-page website for a private driver in Siem Reap, Cambodia. Visitors browse temple tours and transfers by 7-seat car, see sample prices, and contact the driver by WhatsApp or Facebook. Dark jungle-green and sunrise-gold look with an Angkor Wat silhouette. Similar to a tourist taxi and tour landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+Khmer:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Plan: night jungle green + sunrise gold, one dark hero then light paper sections.
    Layout: single column on phones, 2-3 col grids on desktop, sticky contact bar on mobile. */
@@ -36,6 +36,18 @@ a{color:inherit}
 .btn-dark:hover{background:var(--night-2)}
 .btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
 .btn-line:hover{background:var(--ink);color:#fff}
+/* Khmer and Russian: own fonts and spacing (Khmer needs taller lines and no letter-spacing) */
+html[lang="km"]{--display:'Noto Sans Khmer','Khmer OS',sans-serif;--body:'Noto Sans Khmer','Khmer OS',sans-serif}
+html[lang="ru"]{--display:'Manrope','Segoe UI',system-ui,sans-serif;--body:'Manrope','Segoe UI',system-ui,sans-serif}
+html[lang="km"] body{line-height:1.8}
+html[lang="km"] h1,html[lang="km"] h2,html[lang="km"] h3,html[lang="km"] h4{line-height:1.4;letter-spacing:0}
+html[lang="km"] .eyebrow,html[lang="km"] .routes th,html[lang="km"] .hello small{letter-spacing:0;text-transform:none}
+html[lang="km"] .hero h1{max-width:none;font-size:clamp(2.1rem,7vw,4.2rem)}
+html[lang="km"] .block h2{max-width:none}
+html[lang="ru"] h1,html[lang="ru"] h2,html[lang="ru"] h3{letter-spacing:-.01em;line-height:1.1}
+html[lang="ru"] .hero h1{max-width:18ch;font-size:clamp(2.2rem,7.4vw,4.6rem)}
+html[lang="ru"] .block h2{max-width:20ch;font-size:clamp(1.8rem,5vw,3rem)}
+html[lang="ru"] .eyebrow{letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -226,7 +238,7 @@ footer b{color:#fff;font-family:var(--display)}
         <a href="#taxi">Cars</a><a href="#tours">Tours</a><a href="#sights">Sights</a><a href="#book">Contact</a>
       </nav>
       <select class="lang" id="lang" aria-label="Language" data-noi18n>
-        <option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option>
+        <option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="km">ភាសាខ្មែរ</option><option value="ru">Русский</option>
       </select>
     </div>
   </div>
@@ -534,141 +546,132 @@ async function copyMsg() {
 }
 $("copyBtn").addEventListener("click", copyMsg);
 
-/* ==== Languages: rows are [English, French, German, Spanish, Italian] ====
+/* ==== Languages: rows are [English, French, German, Spanish, Italian, Khmer, Russian] ====
    Any English text on the page that matches a row is swapped. To add a language,
    add a code to LANGS, an <option> in the header, and one more column per row. */
-const LANGS = ["en","fr","de","es","it"];
+const LANGS = ["en","fr","de","es","it","km","ru"];
 const ROWS = [
-["Taxi & private tours","Taxi et circuits privés","Taxi & private Touren","Taxi y tours privados","Taxi e tour privati"],
-["Cars","Voitures","Autos","Coches","Auto"],
-["Roomy, comfortable and easy to get into. Great for long rides.","Spacieux, confortable et facile d'accès. Idéal pour les longs trajets.","Geräumig, bequem und mit leichtem Einstieg. Ideal für lange Fahrten.","Espacioso, cómodo y fácil de subir. Ideal para viajes largos.","Spazioso, comodo e facile da salire. Ideale per i viaggi lunghi."],
-["Smooth, quiet and comfortable. A premium way to travel.","Souple, silencieuse et confortable. Une façon haut de gamme de voyager.","Ruhig, laufruhig und komfortabel. Reisen in gehobener Klasse.","Suave, silencioso y cómodo. Una forma premium de viajar.","Fluida, silenziosa e confortevole. Un modo premium di viaggiare."],
-["Tours","Circuits","Touren","Tours","Tour"],
-["Sights","Sites","Sehenswürdigkeiten","Lugares","Luoghi"],
-["Contact","Contact","Kontakt","Contacto","Contatti"],
-["Welcome to Siem Reap","Bienvenue à Siem Reap","Willkommen in Siem Reap","Bienvenido a Siem Reap","Benvenuti a Siem Reap"],
-["See Angkor with a driver who","Découvrez Angkor avec un chauffeur qui","Erleben Sie Angkor mit einem Fahrer, der","Descubre Angkor con un conductor que","Scopri Angkor con un autista che"],
-["knows the way.","connaît la route.","den Weg kennt.","conoce el camino.","conosce la strada."],
-["Private car and tours around Siem Reap. Airport pickup, sunrise at Angkor Wat, and long rides to Phnom Penh. One friendly English-speaking driver, one price per car.",
- "Voiture privée et circuits autour de Siem Reap. Accueil à l'aéroport, lever du soleil à Angkor Wat et longs trajets jusqu'à Phnom Penh. Un chauffeur sympathique parlant anglais, un prix par voiture.",
- "Privatwagen und Touren rund um Siem Reap. Flughafenabholung, Sonnenaufgang am Angkor Wat und lange Fahrten nach Phnom Penh. Ein freundlicher englischsprachiger Fahrer, ein Preis pro Auto.",
- "Coche privado y tours por Siem Reap. Recogida en el aeropuerto, amanecer en Angkor Wat y viajes largos a Phnom Penh. Un conductor simpático que habla inglés, un precio por coche.",
- "Auto privata e tour intorno a Siem Reap. Transfer dall'aeroporto, alba ad Angkor Wat e lunghi viaggi fino a Phnom Penh. Un autista simpatico che parla inglese, un prezzo per auto."],
-["Message on WhatsApp","Écrire sur WhatsApp","Per WhatsApp schreiben","Escribir por WhatsApp","Scrivi su WhatsApp"],
-["See the tours","Voir les circuits","Touren ansehen","Ver los tours","Vedi i tour"],
-["7 seats","7 places","7 Sitzplätze","7 plazas","7 posti"],
-["Air-con car for families and groups","Voiture climatisée pour familles et groupes","Klimatisiertes Auto für Familien und Gruppen","Coche con aire acondicionado para familias y grupos","Auto con aria condizionata per famiglie e gruppi"],
-["One price","Prix unique","Ein Preis","Un solo precio","Un solo prezzo"],
-["Per car, not per person","Par voiture, pas par personne","Pro Auto, nicht pro Person","Por coche, no por persona","Per auto, non a persona"],
-["English","Anglais","Englisch","Inglés","Inglese"],
-["Your driver speaks it and helps as a guide","Votre chauffeur le parle et vous guide","Ihr Fahrer spricht es und hilft als Guide","Tu conductor lo habla y te ayuda como guía","Il tuo autista lo parla e fa anche da guida"],
-["On time","À l'heure","Pünktlich","Puntual","Puntuale"],
-["Hotel pickup in Siem Reap","Prise en charge à votre hôtel à Siem Reap","Abholung am Hotel in Siem Reap","Recogida en tu hotel en Siem Reap","Ritiro al tuo hotel a Siem Reap"],
-["Private tours from Siem Reap","Circuits privés depuis Siem Reap","Private Touren ab Siem Reap","Tours privados desde Siem Reap","Tour privati da Siem Reap"],
-["Pick a day, we handle the roads.","Choisissez un jour, on gère la route.","Sie wählen den Tag, wir kümmern uns um die Straße.","Elige un día, nosotros nos encargamos de la carretera.","Scegli il giorno, alla strada pensiamo noi."],
-["Every tour starts at your hotel. Stop as long as you like at each temple. Change the plan on the day if the weather or your energy changes.",
- "Chaque circuit part de votre hôtel. Restez autant que vous voulez à chaque temple. Changez le programme le jour même si la météo ou votre énergie change.",
- "Jede Tour beginnt an Ihrem Hotel. Bleiben Sie an jedem Tempel so lange Sie möchten. Ändern Sie den Plan spontan, wenn sich Wetter oder Ihre Energie ändern.",
- "Cada tour sale de tu hotel. Quédate en cada templo todo el tiempo que quieras. Cambia el plan sobre la marcha si cambian el clima o tus ganas.",
- "Ogni tour parte dal tuo hotel. Fermati in ogni tempio quanto vuoi. Cambia programma durante la giornata se cambiano il meteo o la tua energia."],
-["All","Tous","Alle","Todos","Tutti"],
-["Temples","Temples","Tempel","Templos","Templi"],
-["Nature and village","Nature et village","Natur und Dorfleben","Naturaleza y pueblos","Natura e villaggi"],
-["Far day trips","Excursions lointaines","Weite Tagesausflüge","Excursiones lejanas","Gite lontane"],
-["Good to know:","À savoir :","Gut zu wissen:","Conviene saber:","Da sapere:"],
-["The Angkor pass is not included. It is bought at the ticket center on the way (1 day, 3 days or 7 days). Wear covered shoulders and knees at temples.",
- "Le pass Angkor n'est pas inclus. Il s'achète au centre de billetterie en chemin (1 jour, 3 jours ou 7 jours). Épaules et genoux couverts dans les temples.",
- "Das Angkor-Ticket ist nicht inbegriffen. Es wird unterwegs im Ticketcenter gekauft (1, 3 oder 7 Tage). In den Tempeln bitte Schultern und Knie bedecken.",
- "El pase de Angkor no está incluido. Se compra en el centro de venta de entradas por el camino (1, 3 o 7 días). En los templos hay que cubrir hombros y rodillas.",
- "Il pass di Angkor non è incluso. Si acquista al centro biglietti lungo la strada (1, 3 o 7 giorni). Nei templi servono spalle e ginocchia coperte."],
-["What you will see","Ce que vous verrez","Was Sie sehen werden","Lo que verás","Cosa vedrai"],
-["Stone, water and jungle.","Pierre, eau et jungle.","Stein, Wasser und Dschungel.","Piedra, agua y selva.","Pietra, acqua e giungla."],
-["A few of the places we visit most. Swipe through.","Quelques-uns des lieux que nous visitons le plus. Faites défiler.","Einige der Orte, die wir am häufigsten besuchen. Einfach wischen.","Algunos de los lugares que más visitamos. Desliza para ver más.","Alcuni dei luoghi che visitiamo più spesso. Scorri per vedere."],
-["Previous photo","Photo précédente","Vorheriges Foto","Foto anterior","Foto precedente"],
-["Next photo","Photo suivante","Nächstes Foto","Foto siguiente","Foto successiva"],
-["Photo gallery of sights","Galerie photo des sites","Fotogalerie der Sehenswürdigkeiten","Galería de fotos de los lugares","Galleria fotografica dei luoghi"],
-["Filter tours","Filtrer les circuits","Touren filtern","Filtrar tours","Filtra i tour"],
-["Taxi prices","Tarifs taxi","Taxipreise","Precios de taxi","Prezzi taxi"],
-["Quick contact","Contact rapide","Schnellkontakt","Contacto rápido","Contatto rapido"],
-["Language","Langue","Sprache","Idioma","Lingua"],
-["Taxi and transfers","Taxi et transferts","Taxi und Transfers","Taxi y traslados","Taxi e transfer"],
-["Room for 7, and your bags.","Place pour 7, et vos bagages.","Platz für 7 und Ihr Gepäck.","Sitio para 7 y tu equipaje.","Posto per 7, e per i bagagli."],
-["A clean air-con car with space for seven people and luggage. Good for big families, friends travelling together, and anyone who wants one driver for the whole trip.",
- "Une voiture propre et climatisée avec de la place pour sept personnes et les bagages. Idéale pour les grandes familles, les groupes d'amis et tous ceux qui veulent un seul chauffeur pour tout le voyage.",
- "Ein sauberes, klimatisiertes Auto mit Platz für sieben Personen und Gepäck. Ideal für große Familien, Freundesgruppen und alle, die einen Fahrer für die ganze Reise möchten.",
- "Un coche limpio con aire acondicionado y espacio para siete personas y equipaje. Ideal para familias grandes, grupos de amigos y quien quiera un solo conductor para todo el viaje.",
- "Un'auto pulita e con aria condizionata, con posto per sette persone e bagagli. Ideale per famiglie numerose, gruppi di amici e per chi vuole un solo autista per tutto il viaggio."],
-["Airport pickup with your name on a sign","Accueil à l'aéroport avec une pancarte à votre nom","Abholung am Flughafen mit Namensschild","Recogida en el aeropuerto con cartel con tu nombre","Ritiro in aeroporto con cartello col tuo nome"],
-["Free bottled water and phone charging","Eau en bouteille et recharge de téléphone offertes","Kostenloses Wasser und Handy-Ladekabel","Agua embotellada y carga de móvil gratis","Acqua in bottiglia e ricarica del telefono gratis"],
-["Stops on the road to Phnom Penh for food, photos and toilets","Arrêts sur la route de Phnom Penh pour manger, prendre des photos et aller aux toilettes","Stopps auf dem Weg nach Phnom Penh für Essen, Fotos und Toilette","Paradas de camino a Phnom Penh para comer, hacer fotos e ir al baño","Soste lungo la strada per Phnom Penh per mangiare, fare foto e andare in bagno"],
-["Child seat on request","Siège enfant sur demande","Kindersitz auf Anfrage","Silla infantil bajo petición","Seggiolino su richiesta"],
-["Route","Trajet","Strecke","Ruta","Tratta"],
-["Time","Durée","Dauer","Duración","Durata"],
-["Per car (1 to 7 people)","Par voiture (1 à 7 personnes)","Pro Auto (1 bis 7 Personen)","Por coche (1 a 7 personas)","Per auto (da 1 a 7 persone)"],
-["Siem Reap airport to hotel","Aéroport de Siem Reap vers l'hôtel","Flughafen Siem Reap zum Hotel","Aeropuerto de Siem Reap al hotel","Aeroporto di Siem Reap all'hotel"],
-["Hotel to Siem Reap bus station or Pub Street","Hôtel vers la gare routière ou Pub Street","Hotel zum Busbahnhof oder zur Pub Street","Hotel a la estación de autobuses o Pub Street","Hotel alla stazione degli autobus o Pub Street"],
-["Siem Reap to Phnom Penh","Siem Reap – Phnom Penh","Siem Reap nach Phnom Penh","Siem Reap a Phnom Penh","Da Siem Reap a Phnom Penh"],
-["Siem Reap to Battambang","Siem Reap – Battambang","Siem Reap nach Battambang","Siem Reap a Battambang","Da Siem Reap a Battambang"],
-["Siem Reap to Poipet (Thai border)","Siem Reap – Poipet (frontière thaïlandaise)","Siem Reap nach Poipet (thailändische Grenze)","Siem Reap a Poipet (frontera con Tailandia)","Da Siem Reap a Poipet (confine thailandese)"],
-["5.5–6 hours","5,5–6 h","5,5–6 Std.","5,5–6 horas","5,5–6 ore"],
-["3 hours","3 h","3 Std.","3 horas","3 ore"],
-["2.5 hours","2,5 h","2,5 Std.","2,5 horas","2,5 ore"],
-["Book a ride","Réserver un trajet","Fahrt buchen","Reservar un viaje","Prenota un viaggio"],
-["Send a message. Get a reply fast.","Envoyez un message. Réponse rapide.","Schreiben Sie uns. Schnelle Antwort.","Envía un mensaje. Respuesta rápida.","Scrivici. Risposta veloce."],
-["There is no payment on this site. Tell us what you want, we confirm the price and time by message, and you pay the driver in cash or USD on the day.",
- "Aucun paiement sur ce site. Dites-nous ce que vous voulez, nous confirmons le prix et l'horaire par message, et vous payez le chauffeur en espèces ou en USD le jour même.",
- "Auf dieser Seite wird nichts bezahlt. Sagen Sie uns, was Sie möchten, wir bestätigen Preis und Zeit per Nachricht, und Sie zahlen am Tag selbst bar oder in USD beim Fahrer.",
- "En esta web no se paga. Cuéntanos qué quieres, confirmamos el precio y la hora por mensaje y pagas al conductor en efectivo o en USD el mismo día.",
- "Su questo sito non si paga. Dicci cosa vuoi, confermiamo prezzo e orario via messaggio e paghi l'autista in contanti o in USD il giorno stesso."],
-["Send your plan","Envoyez votre projet","Plan senden","Envía tu plan","Invia il tuo piano"],
-["Pick a tour or route, your date and how many people.","Choisissez un circuit ou un trajet, la date et le nombre de personnes.","Wählen Sie Tour oder Strecke, Datum und Personenzahl.","Elige un tour o ruta, la fecha y cuántas personas sois.","Scegli un tour o una tratta, la data e quante persone siete."],
-["We confirm","Nous confirmons","Wir bestätigen","Confirmamos","Confermiamo"],
-["You get the final price and pickup time in a few hours.","Vous recevez le prix final et l'heure de prise en charge en quelques heures.","Sie erhalten Endpreis und Abholzeit innerhalb weniger Stunden.","Recibes el precio final y la hora de recogida en unas horas.","Ricevi prezzo finale e orario di ritiro in poche ore."],
-["Meet your driver","Retrouvez votre chauffeur","Treffen Sie Ihren Fahrer","Conoce a tu conductor","Incontra il tuo autista"],
-["He waits at your hotel or at arrivals.","Il vous attend à l'hôtel ou à l'arrivée.","Er wartet an Ihrem Hotel oder in der Ankunftshalle.","Te espera en el hotel o en llegadas.","Ti aspetta in hotel o agli arrivi."],
-["Talk to the driver","Parler au chauffeur","Mit dem Fahrer sprechen","Habla con el conductor","Parla con l'autista"],
-["What do you need?","De quoi avez-vous besoin ?","Was brauchen Sie?","¿Qué necesitas?","Di cosa hai bisogno?"],
-["Date","Date","Datum","Fecha","Data"],
-["People","Personnes","Personen","Personas","Persone"],
-["Your name","Votre nom","Ihr Name","Tu nombre","Il tuo nome"],
-["Pickup place","Lieu de prise en charge","Abholort","Lugar de recogida","Luogo di ritiro"],
-["Anything else","Autre chose","Sonstiges","Algo más","Altro"],
-["Your message","Votre message","Ihre Nachricht","Tu mensaje","Il tuo messaggio"],
-["e.g. Anna","ex. Anna","z. B. Anna","p. ej. Anna","es. Anna"],
-["Hotel name or flight number","Nom de l'hôtel ou numéro de vol","Hotelname oder Flugnummer","Nombre del hotel o número de vuelo","Nome dell'hotel o numero del volo"],
-["Child seat, late arrival, languages...","Siège enfant, arrivée tardive, langues...","Kindersitz, späte Ankunft, Sprachen...","Silla infantil, llegada tarde, idiomas...","Seggiolino, arrivo tardivo, lingue..."],
-["Something else (write below)","Autre chose (écrire ci-dessous)","Etwas anderes (unten beschreiben)","Otra cosa (escríbelo abajo)","Altro (scrivilo qui sotto)"],
-["Sent in English so the driver can read it.","Envoyé en anglais pour que le chauffeur puisse le lire.","Wird auf Englisch gesendet, damit der Fahrer es lesen kann.","Se envía en inglés para que el conductor pueda leerlo.","Inviato in inglese così l'autista può leggerlo."],
-["Copy message","Copier le message","Nachricht kopieren","Copiar mensaje","Copia messaggio"],
-["Taxi & private tours · Siem Reap, Cambodia","Taxi et circuits privés · Siem Reap, Cambodge","Taxi & private Touren · Siem Reap, Kambodscha","Taxi y tours privados · Siem Reap, Camboya","Taxi e tour privati · Siem Reap, Cambogia"],
-["Open every day, early sunrise pickups too.","Ouvert tous les jours, départs avant le lever du soleil possibles.","Täglich geöffnet, auch Abholung zum Sonnenaufgang.","Abierto todos los días, también recogidas al amanecer.","Aperti tutti i giorni, anche ritiri per l'alba."],
-["Message copied. Paste it into your chat.","Message copié. Collez-le dans votre discussion.","Nachricht kopiert. Fügen Sie sie in Ihren Chat ein.","Mensaje copiado. Pégalo en tu chat.","Messaggio copiato. Incollalo nella chat."],
-["Could not copy. Select the message above and copy it.","Copie impossible. Sélectionnez le message ci-dessus et copiez-le.","Kopieren nicht möglich. Markieren Sie die Nachricht oben und kopieren Sie sie.","No se pudo copiar. Selecciona el mensaje de arriba y cópialo.","Copia non riuscita. Seleziona il messaggio qui sopra e copialo."],
-["Angkor Wat sunrise","Lever du soleil à Angkor Wat","Sonnenaufgang am Angkor Wat","Amanecer en Angkor Wat","Alba ad Angkor Wat"],
-["Grand circuit","Grand circuit","Große Tempelrunde","Gran circuito","Grande circuito"],
-["Bayon and Ta Prohm","Bayon et Ta Prohm","Bayon und Ta Prohm","Bayon y Ta Prohm","Bayon e Ta Prohm"],
-["Banteay Srei and countryside","Banteay Srei et campagne","Banteay Srei und Landschaft","Banteay Srei y campo","Banteay Srei e campagna"],
-["Tonle Sap floating village","Village flottant du Tonlé Sap","Schwimmendes Dorf am Tonle Sap","Pueblo flotante del Tonle Sap","Villaggio galleggiante del Tonle Sap"],
-["Phnom Kulen waterfall","Cascade du Phnom Kulen","Wasserfall am Phnom Kulen","Cascada de Phnom Kulen","Cascata di Phnom Kulen"],
-["Beng Mealea jungle temple","Beng Mealea, temple dans la jungle","Beng Mealea, Tempel im Dschungel","Beng Mealea, templo en la selva","Beng Mealea, tempio nella giungla"],
-["Sunrise over the towers, then breakfast and the small circuit.","Lever du soleil sur les tours, puis petit-déjeuner et petit circuit.","Sonnenaufgang über den Türmen, dann Frühstück und die kleine Runde.","Amanecer sobre las torres, luego desayuno y el circuito pequeño.","Alba sulle torri, poi colazione e il piccolo circuito."],
-["Preah Khan, Neak Pean, Ta Som and East Mebon in one long day.","Preah Khan, Neak Pean, Ta Som et l'East Mebon en une longue journée.","Preah Khan, Neak Pean, Ta Som und East Mebon an einem langen Tag.","Preah Khan, Neak Pean, Ta Som y East Mebon en un día largo.","Preah Khan, Neak Pean, Ta Som ed East Mebon in una lunga giornata."],
-["The smiling faces and the temple held by giant tree roots.","Les visages souriants et le temple pris dans d'immenses racines.","Die lächelnden Gesichter und der Tempel in riesigen Baumwurzeln.","Los rostros sonrientes y el templo atrapado por raíces gigantes.","I volti sorridenti e il tempio avvolto da radici giganti."],
-["Pink sandstone carvings, a landmine museum and rice-field villages.","Sculptures en grès rose, un musée des mines et des villages au milieu des rizières.","Rosa Sandsteinreliefs, ein Landminenmuseum und Dörfer zwischen Reisfeldern.","Tallas en arenisca rosa, un museo de minas antipersona y pueblos entre arrozales.","Sculture in arenaria rosa, un museo delle mine antiuomo e villaggi tra le risaie."],
-["A boat ride through stilt houses, ending with sunset on the lake.","Balade en bateau entre les maisons sur pilotis, et coucher de soleil sur le lac.","Bootsfahrt zwischen Pfahlhäusern, zum Abschluss Sonnenuntergang am See.","Paseo en barca entre casas sobre pilotes y atardecer en el lago.","Giro in barca tra le palafitte e tramonto sul lago."],
-["Cool jungle air, a river of carved lingas and a swim at the falls.","Air frais de la jungle, une rivière de lingas sculptés et une baignade sous la cascade.","Kühle Dschungelluft, ein Fluss mit gemeißelten Lingas und ein Bad am Wasserfall.","Aire fresco de selva, un río de lingas tallados y un baño en la cascada.","Aria fresca della giungla, un fiume di lingam scolpiti e un bagno alla cascata."],
-["A huge temple left half-fallen in the forest. Great for exploring.","Un immense temple à moitié effondré dans la forêt. Idéal pour explorer.","Ein riesiger, halb eingestürzter Tempel im Wald. Perfekt zum Erkunden.","Un enorme templo medio derrumbado en el bosque. Ideal para explorar.","Un enorme tempio semicrollato nella foresta. Perfetto da esplorare."],
-["Up to 7 people","Jusqu'à 7 personnes","Bis zu 7 Personen","Hasta 7 personas","Fino a 7 persone"],
-["per car","par voiture","pro Auto","por coche","per auto"],
-["Ask about this","Demander","Anfragen","Consultar","Richiedi"],
-["Sunrise, 5:15 am","Lever du soleil, 5h15","Sonnenaufgang, 5:15 Uhr","Amanecer, 5:15","Alba, ore 5:15"],
-["216 stone faces","216 visages de pierre","216 Steingesichter","216 rostros de piedra","216 volti di pietra"],
-["Roots and ruins","Racines et ruines","Wurzeln und Ruinen","Raíces y ruinas","Radici e rovine"],
-["Floating village","Village flottant","Schwimmendes Dorf","Pueblo flotante","Villaggio galleggiante"],
-["Pink sandstone","Grès rose","Rosa Sandstein","Arenisca rosa","Arenaria rosa"],
-["Waterfall and river","Cascade et rivière","Wasserfall und Fluss","Cascada y río","Cascata e fiume"],
-["Photo here","Photo ici","Foto hier","Foto aquí","Foto qui"],
-["Photo of the car","Photo de la voiture","Foto vom Auto","Foto del coche","Foto dell'auto"]
+["Taxi & private tours","Taxi et circuits privés","Taxi & private Touren","Taxi y tours privados","Taxi e tour privati","តាក់ស៊ី និងដំណើរកម្សាន្តឯកជន","Такси и частные туры"],
+["Cars","Voitures","Autos","Coches","Auto","រថយន្ត","Авто"],
+["Roomy, comfortable and easy to get into. Great for long rides.","Spacieux, confortable et facile d'accès. Idéal pour les longs trajets.","Geräumig, bequem und mit leichtem Einstieg. Ideal für lange Fahrten.","Espacioso, cómodo y fácil de subir. Ideal para viajes largos.","Spazioso, comodo e facile da salire. Ideale per i viaggi lunghi.","ធំទូលាយ ស្រួលអង្គុយ និងងាយឡើង។ ល្អសម្រាប់ដំណើរចម្ងាយឆ្ងាយ។","Просторный, удобный, в него легко садиться. Отлично подходит для дальних поездок."],
+["Smooth, quiet and comfortable. A premium way to travel.","Souple, silencieuse et confortable. Une façon haut de gamme de voyager.","Ruhig, laufruhig und komfortabel. Reisen in gehobener Klasse.","Suave, silencioso y cómodo. Una forma premium de viajar.","Fluida, silenziosa e confortevole. Un modo premium di viaggiare.","រលូន ស្ងាត់ និងស្រួលអង្គុយ។ ការធ្វើដំណើរកម្រិតខ្ពស់។","Плавный, тихий и комфортный. Путешествие на премиум-уровне."],
+["Tours","Circuits","Touren","Tours","Tour","ដំណើរកម្សាន្ត","Туры"],
+["Sights","Sites","Sehenswürdigkeiten","Lugares","Luoghi","កន្លែងទេសចរណ៍","Места"],
+["Contact","Contact","Kontakt","Contacto","Contatti","ទំនាក់ទំនង","Контакты"],
+["Welcome to Siem Reap","Bienvenue à Siem Reap","Willkommen in Siem Reap","Bienvenido a Siem Reap","Benvenuti a Siem Reap","សូមស្វាគមន៍មកកាន់ខេត្តសៀមរាប","Добро пожаловать в Сиемреап"],
+["See Angkor with a driver who","Découvrez Angkor avec un chauffeur qui","Erleben Sie Angkor mit einem Fahrer, der","Descubre Angkor con un conductor que","Scopri Angkor con un autista che","ទស្សនាអង្គរជាមួយអ្នកបើកបរដែល","Откройте Ангкор с водителем,"],
+["knows the way.","connaît la route.","den Weg kennt.","conoce el camino.","conosce la strada.","ស្គាល់ផ្លូវ។","который знает дорогу."],
+["Private car and tours around Siem Reap. Airport pickup, sunrise at Angkor Wat, and long rides to Phnom Penh. One friendly English-speaking driver, one price per car.","Voiture privée et circuits autour de Siem Reap. Accueil à l'aéroport, lever du soleil à Angkor Wat et longs trajets jusqu'à Phnom Penh. Un chauffeur sympathique parlant anglais, un prix par voiture.","Privatwagen und Touren rund um Siem Reap. Flughafenabholung, Sonnenaufgang am Angkor Wat und lange Fahrten nach Phnom Penh. Ein freundlicher englischsprachiger Fahrer, ein Preis pro Auto.","Coche privado y tours por Siem Reap. Recogida en el aeropuerto, amanecer en Angkor Wat y viajes largos a Phnom Penh. Un conductor simpático que habla inglés, un precio por coche.","Auto privata e tour intorno a Siem Reap. Transfer dall'aeroporto, alba ad Angkor Wat e lunghi viaggi fino a Phnom Penh. Un autista simpatico che parla inglese, un prezzo per auto.","ឡានឯកជន និងដំណើរកម្សាន្តជុំវិញសៀមរាប។ ទទួលនៅអាកាសយានដ្ឋាន ទស្សនាថ្ងៃរះនៅអង្គរវត្ត និងធ្វើដំណើរឆ្ងាយទៅភ្នំពេញ។ អ្នកបើកបរម្នាក់ រួសរាយរាក់ទាក់ និយាយភាសាអង់គ្លេស តម្លៃតែមួយក្នុងមួយឡាន។","Частный автомобиль и туры по окрестностям Сиемреапа. Встреча в аэропорту, рассвет в Ангкор-Ват и дальние поездки в Пномпень. Один дружелюбный водитель со знанием английского, одна цена за машину."],
+["Message on WhatsApp","Écrire sur WhatsApp","Per WhatsApp schreiben","Escribir por WhatsApp","Scrivi su WhatsApp","ផ្ញើសារតាម WhatsApp","Написать в WhatsApp"],
+["See the tours","Voir les circuits","Touren ansehen","Ver los tours","Vedi i tour","មើលដំណើរកម្សាន្ត","Смотреть туры"],
+["7 seats","7 places","7 Sitzplätze","7 plazas","7 posti","កៅអី ៧","7 мест"],
+["Air-con car for families and groups","Voiture climatisée pour familles et groupes","Klimatisiertes Auto für Familien und Gruppen","Coche con aire acondicionado para familias y grupos","Auto con aria condizionata per famiglie e gruppi","ឡានមានម៉ាស៊ីនត្រជាក់ សម្រាប់គ្រួសារ និងក្រុម","Автомобиль с кондиционером для семей и компаний"],
+["One price","Prix unique","Ein Preis","Un solo precio","Un solo prezzo","តម្លៃតែមួយ","Одна цена"],
+["Per car, not per person","Par voiture, pas par personne","Pro Auto, nicht pro Person","Por coche, no por persona","Per auto, non a persona","ក្នុងមួយឡាន មិនមែនក្នុងមួយនាក់","За машину, а не с человека"],
+["English","Anglais","Englisch","Inglés","Inglese","ភាសាអង់គ្លេស","Английский"],
+["Your driver speaks it and helps as a guide","Votre chauffeur le parle et vous guide","Ihr Fahrer spricht es und hilft als Guide","Tu conductor lo habla y te ayuda como guía","Il tuo autista lo parla e fa anche da guida","អ្នកបើកបររបស់អ្នកនិយាយបាន ហើយជួយជាមគ្គុទេសក៍","Водитель говорит на нём и поможет как гид"],
+["On time","À l'heure","Pünktlich","Puntual","Puntuale","ទាន់ពេល","Вовремя"],
+["Hotel pickup in Siem Reap","Prise en charge à votre hôtel à Siem Reap","Abholung am Hotel in Siem Reap","Recogida en tu hotel en Siem Reap","Ritiro al tuo hotel a Siem Reap","ទទួលនៅសណ្ឋាគារក្នុងក្រុងសៀមរាប","Встреча у вашего отеля в Сиемреапе"],
+["Private tours from Siem Reap","Circuits privés depuis Siem Reap","Private Touren ab Siem Reap","Tours privados desde Siem Reap","Tour privati da Siem Reap","ដំណើរកម្សាន្តឯកជនចេញពីសៀមរាប","Частные туры из Сиемреапа"],
+["Pick a day, we handle the roads.","Choisissez un jour, on gère la route.","Sie wählen den Tag, wir kümmern uns um die Straße.","Elige un día, nosotros nos encargamos de la carretera.","Scegli il giorno, alla strada pensiamo noi.","ជ្រើសរើសថ្ងៃ យើងទទួលបន្ទុកផ្លូវ។","Выберите день — дороги на нас."],
+["Every tour starts at your hotel. Stop as long as you like at each temple. Change the plan on the day if the weather or your energy changes.","Chaque circuit part de votre hôtel. Restez autant que vous voulez à chaque temple. Changez le programme le jour même si la météo ou votre énergie change.","Jede Tour beginnt an Ihrem Hotel. Bleiben Sie an jedem Tempel so lange Sie möchten. Ändern Sie den Plan spontan, wenn sich Wetter oder Ihre Energie ändern.","Cada tour sale de tu hotel. Quédate en cada templo todo el tiempo que quieras. Cambia el plan sobre la marcha si cambian el clima o tus ganas.","Ogni tour parte dal tuo hotel. Fermati in ogni tempio quanto vuoi. Cambia programma durante la giornata se cambiano il meteo o la tua energia.","រាល់ដំណើរកម្សាន្តចាប់ផ្ដើមពីសណ្ឋាគាររបស់អ្នក។ ឈប់បានយូរតាមចិត្តនៅប្រាសាទនីមួយៗ។ អ្នកអាចប្ដូរផែនការនៅថ្ងៃនោះ ប្រសិនបើអាកាសធាតុ ឬកម្លាំងរបស់អ្នកប្រែប្រួល។","Каждый тур начинается у вашего отеля. Оставайтесь у каждого храма столько, сколько хотите. Меняйте план по ходу дня, если изменится погода или ваши силы."],
+["All","Tous","Alle","Todos","Tutti","ទាំងអស់","Все"],
+["Temples","Temples","Tempel","Templos","Templi","ប្រាសាទ","Храмы"],
+["Nature and village","Nature et village","Natur und Dorfleben","Naturaleza y pueblos","Natura e villaggi","ធម្មជាតិ និងភូមិ","Природа и деревни"],
+["Far day trips","Excursions lointaines","Weite Tagesausflüge","Excursiones lejanas","Gite lontane","ដំណើរឆ្ងាយមួយថ្ងៃ","Дальние поездки на день"],
+["Good to know:","À savoir :","Gut zu wissen:","Conviene saber:","Da sapere:","ព័ត៌មានល្អដឹង៖","Полезно знать:"],
+["The Angkor pass is not included. It is bought at the ticket center on the way (1 day, 3 days or 7 days). Wear covered shoulders and knees at temples.","Le pass Angkor n'est pas inclus. Il s'achète au centre de billetterie en chemin (1 jour, 3 jours ou 7 jours). Épaules et genoux couverts dans les temples.","Das Angkor-Ticket ist nicht inbegriffen. Es wird unterwegs im Ticketcenter gekauft (1, 3 oder 7 Tage). In den Tempeln bitte Schultern und Knie bedecken.","El pase de Angkor no está incluido. Se compra en el centro de venta de entradas por el camino (1, 3 o 7 días). En los templos hay que cubrir hombros y rodillas.","Il pass di Angkor non è incluso. Si acquista al centro biglietti lungo la strada (1, 3 o 7 giorni). Nei templi servono spalle e ginocchia coperte.","សំបុត្រចូលអង្គរមិនរួមបញ្ចូលទេ។ ត្រូវទិញនៅមជ្ឈមណ្ឌលលក់សំបុត្រតាមផ្លូវ (១ថ្ងៃ ៣ថ្ងៃ ឬ ៧ថ្ងៃ)។ សូមស្លៀកពាក់ឱ្យគ្របស្មា និងជង្គង់ នៅពេលចូលប្រាសាទ។","Пропуск в Ангкор не включён. Его покупают в кассах по пути (на 1, 3 или 7 дней). В храмах плечи и колени должны быть закрыты."],
+["What you will see","Ce que vous verrez","Was Sie sehen werden","Lo que verás","Cosa vedrai","អ្វីដែលអ្នកនឹងឃើញ","Что вы увидите"],
+["Stone, water and jungle.","Pierre, eau et jungle.","Stein, Wasser und Dschungel.","Piedra, agua y selva.","Pietra, acqua e giungla.","ថ្ម ទឹក និងព្រៃ។","Камень, вода и джунгли."],
+["A few of the places we visit most. Swipe through.","Quelques-uns des lieux que nous visitons le plus. Faites défiler.","Einige der Orte, die wir am häufigsten besuchen. Einfach wischen.","Algunos de los lugares que más visitamos. Desliza para ver más.","Alcuni dei luoghi che visitiamo più spesso. Scorri per vedere.","កន្លែងមួយចំនួនដែលយើងទៅញឹកញាប់បំផុត។ អូសមើល។","Несколько мест, которые мы посещаем чаще всего. Листайте."],
+["Previous photo","Photo précédente","Vorheriges Foto","Foto anterior","Foto precedente","រូបថតមុន","Предыдущее фото"],
+["Next photo","Photo suivante","Nächstes Foto","Foto siguiente","Foto successiva","រូបថតបន្ទាប់","Следующее фото"],
+["Photo gallery of sights","Galerie photo des sites","Fotogalerie der Sehenswürdigkeiten","Galería de fotos de los lugares","Galleria fotografica dei luoghi","វិចិត្រសាលរូបថតកន្លែងទេសចរណ៍","Фотогалерея достопримечательностей"],
+["Filter tours","Filtrer les circuits","Touren filtern","Filtrar tours","Filtra i tour","ត្រងដំណើរកម្សាន្ត","Фильтр туров"],
+["Taxi prices","Tarifs taxi","Taxipreise","Precios de taxi","Prezzi taxi","តម្លៃតាក់ស៊ី","Цены на такси"],
+["Quick contact","Contact rapide","Schnellkontakt","Contacto rápido","Contatto rapido","ទំនាក់ទំនងរហ័ស","Быстрая связь"],
+["Language","Langue","Sprache","Idioma","Lingua","ភាសា","Язык"],
+["Taxi and transfers","Taxi et transferts","Taxi und Transfers","Taxi y traslados","Taxi e transfer","តាក់ស៊ី និងសេវាដឹកជញ្ជូន","Такси и трансферы"],
+["Room for 7, and your bags.","Place pour 7, et vos bagages.","Platz für 7 und Ihr Gepäck.","Sitio para 7 y tu equipaje.","Posto per 7, e per i bagagli.","កន្លែងសម្រាប់ ៧ នាក់ និងវ៉ាលីរបស់អ្នក។","Место для 7 человек и багажа."],
+["A clean air-con car with space for seven people and luggage. Good for big families, friends travelling together, and anyone who wants one driver for the whole trip.","Une voiture propre et climatisée avec de la place pour sept personnes et les bagages. Idéale pour les grandes familles, les groupes d'amis et tous ceux qui veulent un seul chauffeur pour tout le voyage.","Ein sauberes, klimatisiertes Auto mit Platz für sieben Personen und Gepäck. Ideal für große Familien, Freundesgruppen und alle, die einen Fahrer für die ganze Reise möchten.","Un coche limpio con aire acondicionado y espacio para siete personas y equipaje. Ideal para familias grandes, grupos de amigos y quien quiera un solo conductor para todo el viaje.","Un'auto pulita e con aria condizionata, con posto per sette persone e bagagli. Ideale per famiglie numerose, gruppi di amici e per chi vuole un solo autista per tutto il viaggio.","ឡានស្អាត មានម៉ាស៊ីនត្រជាក់ មានកន្លែងសម្រាប់មនុស្សប្រាំពីរនាក់ និងអីវ៉ាន់។ ស័ក្តិសមសម្រាប់គ្រួសារធំ មិត្តភក្តិដែលធ្វើដំណើរជាមួយគ្នា និងអ្នកដែលចង់បានអ្នកបើកបរតែម្នាក់សម្រាប់ដំណើរទាំងមូល។","Чистый автомобиль с кондиционером: места для семи человек и багажа. Подходит для больших семей, компаний друзей и всех, кто хочет одного водителя на всю поездку."],
+["Airport pickup with your name on a sign","Accueil à l'aéroport avec une pancarte à votre nom","Abholung am Flughafen mit Namensschild","Recogida en el aeropuerto con cartel con tu nombre","Ritiro in aeroporto con cartello col tuo nome","ទទួលនៅអាកាសយានដ្ឋាន ជាមួយបដាមានឈ្មោះរបស់អ្នក","Встреча в аэропорту с табличкой с вашим именем"],
+["Free bottled water and phone charging","Eau en bouteille et recharge de téléphone offertes","Kostenloses Wasser und Handy-Ladekabel","Agua embotellada y carga de móvil gratis","Acqua in bottiglia e ricarica del telefono gratis","ទឹកដប និងសាកទូរស័ព្ទឥតគិតថ្លៃ","Бесплатная бутилированная вода и зарядка для телефона"],
+["Stops on the road to Phnom Penh for food, photos and toilets","Arrêts sur la route de Phnom Penh pour manger, prendre des photos et aller aux toilettes","Stopps auf dem Weg nach Phnom Penh für Essen, Fotos und Toilette","Paradas de camino a Phnom Penh para comer, hacer fotos e ir al baño","Soste lungo la strada per Phnom Penh per mangiare, fare foto e andare in bagno","ឈប់តាមផ្លូវទៅភ្នំពេញ សម្រាប់ញ៉ាំអាហារ ថតរូប និងចូលបន្ទប់ទឹក","Остановки по дороге в Пномпень: поесть, сфотографироваться, зайти в туалет"],
+["Child seat on request","Siège enfant sur demande","Kindersitz auf Anfrage","Silla infantil bajo petición","Seggiolino su richiesta","កៅអីកុមារតាមការស្នើសុំ","Детское кресло по запросу"],
+["Route","Trajet","Strecke","Ruta","Tratta","ផ្លូវធ្វើដំណើរ","Маршрут"],
+["Time","Durée","Dauer","Duración","Durata","រយៈពេល","Время в пути"],
+["Per car (1 to 7 people)","Par voiture (1 à 7 personnes)","Pro Auto (1 bis 7 Personen)","Por coche (1 a 7 personas)","Per auto (da 1 a 7 persone)","ក្នុងមួយឡាន (១ ដល់ ៧ នាក់)","За машину (1–7 человек)"],
+["Siem Reap airport to hotel","Aéroport de Siem Reap vers l'hôtel","Flughafen Siem Reap zum Hotel","Aeropuerto de Siem Reap al hotel","Aeroporto di Siem Reap all'hotel","អាកាសយានដ្ឋានសៀមរាបទៅសណ្ឋាគារ","Аэропорт Сиемреапа — отель"],
+["Hotel to Siem Reap bus station or Pub Street","Hôtel vers la gare routière ou Pub Street","Hotel zum Busbahnhof oder zur Pub Street","Hotel a la estación de autobuses o Pub Street","Hotel alla stazione degli autobus o Pub Street","សណ្ឋាគារទៅស្ថានីយ៍ឡានក្រុងសៀមរាប ឬផ្លូវបារ (Pub Street)","Отель — автовокзал Сиемреапа или Pub Street"],
+["Siem Reap to Phnom Penh","Siem Reap – Phnom Penh","Siem Reap nach Phnom Penh","Siem Reap a Phnom Penh","Da Siem Reap a Phnom Penh","សៀមរាបទៅភ្នំពេញ","Сиемреап — Пномпень"],
+["Siem Reap to Battambang","Siem Reap – Battambang","Siem Reap nach Battambang","Siem Reap a Battambang","Da Siem Reap a Battambang","សៀមរាបទៅបាត់ដំបង","Сиемреап — Баттамбанг"],
+["Siem Reap to Poipet (Thai border)","Siem Reap – Poipet (frontière thaïlandaise)","Siem Reap nach Poipet (thailändische Grenze)","Siem Reap a Poipet (frontera con Tailandia)","Da Siem Reap a Poipet (confine thailandese)","សៀមរាបទៅប៉ោយប៉ែត (ព្រំដែនថៃ)","Сиемреап — Пойпет (граница с Таиландом)"],
+["5.5–6 hours","5,5–6 h","5,5–6 Std.","5,5–6 horas","5,5–6 ore","៥.៥–៦ ម៉ោង","5,5–6 ч"],
+["3 hours","3 h","3 Std.","3 horas","3 ore","៣ ម៉ោង","3 ч"],
+["2.5 hours","2,5 h","2,5 Std.","2,5 horas","2,5 ore","២.៥ ម៉ោង","2,5 ч"],
+["Book a ride","Réserver un trajet","Fahrt buchen","Reservar un viaje","Prenota un viaggio","កក់ដំណើរ","Заказать поездку"],
+["Send a message. Get a reply fast.","Envoyez un message. Réponse rapide.","Schreiben Sie uns. Schnelle Antwort.","Envía un mensaje. Respuesta rápida.","Scrivici. Risposta veloce.","ផ្ញើសារមក។ ទទួលបានចម្លើយលឿន។","Напишите нам. Ответим быстро."],
+["There is no payment on this site. Tell us what you want, we confirm the price and time by message, and you pay the driver in cash or USD on the day.","Aucun paiement sur ce site. Dites-nous ce que vous voulez, nous confirmons le prix et l'horaire par message, et vous payez le chauffeur en espèces ou en USD le jour même.","Auf dieser Seite wird nichts bezahlt. Sagen Sie uns, was Sie möchten, wir bestätigen Preis und Zeit per Nachricht, und Sie zahlen am Tag selbst bar oder in USD beim Fahrer.","En esta web no se paga. Cuéntanos qué quieres, confirmamos el precio y la hora por mensaje y pagas al conductor en efectivo o en USD el mismo día.","Su questo sito non si paga. Dicci cosa vuoi, confermiamo prezzo e orario via messaggio e paghi l'autista in contanti o in USD il giorno stesso.","គេហទំព័រនេះមិនមានការទូទាត់ប្រាក់ទេ។ សូមប្រាប់យើងពីអ្វីដែលអ្នកចង់បាន យើងនឹងបញ្ជាក់តម្លៃ និងម៉ោងតាមសារ ហើយអ្នកបង់ប្រាក់ជូនអ្នកបើកបរជាសាច់ប្រាក់ ឬដុល្លារអាមេរិកនៅថ្ងៃធ្វើដំណើរ។","На сайте нет оплаты. Напишите, что вам нужно, мы подтвердим цену и время сообщением, а вы заплатите водителю наличными или в долларах США в день поездки."],
+["Send your plan","Envoyez votre projet","Plan senden","Envía tu plan","Invia il tuo piano","ផ្ញើផែនការរបស់អ្នក","Отправьте план"],
+["Pick a tour or route, your date and how many people.","Choisissez un circuit ou un trajet, la date et le nombre de personnes.","Wählen Sie Tour oder Strecke, Datum und Personenzahl.","Elige un tour o ruta, la fecha y cuántas personas sois.","Scegli un tour o una tratta, la data e quante persone siete.","ជ្រើសរើសដំណើរកម្សាន្ត ឬផ្លូវ កាលបរិច្ឆេទ និងចំនួនមនុស្ស។","Выберите тур или маршрут, дату и число человек."],
+["We confirm","Nous confirmons","Wir bestätigen","Confirmamos","Confermiamo","យើងបញ្ជាក់","Мы подтверждаем"],
+["You get the final price and pickup time in a few hours.","Vous recevez le prix final et l'heure de prise en charge en quelques heures.","Sie erhalten Endpreis und Abholzeit innerhalb weniger Stunden.","Recibes el precio final y la hora de recogida en unas horas.","Ricevi prezzo finale e orario di ritiro in poche ore.","អ្នកនឹងទទួលបានតម្លៃចុងក្រោយ និងម៉ោងទទួលក្នុងរយៈពេលប៉ុន្មានម៉ោង។","Окончательную цену и время подачи вы получите в течение нескольких часов."],
+["Meet your driver","Retrouvez votre chauffeur","Treffen Sie Ihren Fahrer","Conoce a tu conductor","Incontra il tuo autista","ជួបអ្នកបើកបររបស់អ្នក","Встретьте водителя"],
+["He waits at your hotel or at arrivals.","Il vous attend à l'hôtel ou à l'arrivée.","Er wartet an Ihrem Hotel oder in der Ankunftshalle.","Te espera en el hotel o en llegadas.","Ti aspetta in hotel o agli arrivi.","គាត់រង់ចាំនៅសណ្ឋាគាររបស់អ្នក ឬនៅកន្លែងអ្នកដំណើរមកដល់។","Он ждёт у вашего отеля или в зале прилёта."],
+["Talk to the driver","Parler au chauffeur","Mit dem Fahrer sprechen","Habla con el conductor","Parla con l'autista","និយាយជាមួយអ្នកបើកបរ","Связаться с водителем"],
+["What do you need?","De quoi avez-vous besoin ?","Was brauchen Sie?","¿Qué necesitas?","Di cosa hai bisogno?","តើអ្នកត្រូវការអ្វី?","Что вам нужно?"],
+["Date","Date","Datum","Fecha","Data","កាលបរិច្ឆេទ","Дата"],
+["People","Personnes","Personen","Personas","Persone","ចំនួនមនុស្ស","Человек"],
+["Your name","Votre nom","Ihr Name","Tu nombre","Il tuo nome","ឈ្មោះរបស់អ្នក","Ваше имя"],
+["Pickup place","Lieu de prise en charge","Abholort","Lugar de recogida","Luogo di ritiro","ទីកន្លែងទទួល","Место подачи"],
+["Anything else","Autre chose","Sonstiges","Algo más","Altro","ផ្សេងៗទៀត","Что-то ещё"],
+["Your message","Votre message","Ihre Nachricht","Tu mensaje","Il tuo messaggio","សាររបស់អ្នក","Ваше сообщение"],
+["e.g. Anna","ex. Anna","z. B. Anna","p. ej. Anna","es. Anna","ឧ. អាណា","напр. Анна"],
+["Hotel name or flight number","Nom de l'hôtel ou numéro de vol","Hotelname oder Flugnummer","Nombre del hotel o número de vuelo","Nome dell'hotel o numero del volo","ឈ្មោះសណ្ឋាគារ ឬលេខជើងហោះហើរ","Название отеля или номер рейса"],
+["Child seat, late arrival, languages...","Siège enfant, arrivée tardive, langues...","Kindersitz, späte Ankunft, Sprachen...","Silla infantil, llegada tarde, idiomas...","Seggiolino, arrivo tardivo, lingue...","កៅអីកុមារ មកដល់យឺត ភាសា...","Детское кресло, поздний прилёт, языки..."],
+["Something else (write below)","Autre chose (écrire ci-dessous)","Etwas anderes (unten beschreiben)","Otra cosa (escríbelo abajo)","Altro (scrivilo qui sotto)","ផ្សេងទៀត (សរសេរខាងក្រោម)","Другое (напишите ниже)"],
+["Sent in English so the driver can read it.","Envoyé en anglais pour que le chauffeur puisse le lire.","Wird auf Englisch gesendet, damit der Fahrer es lesen kann.","Se envía en inglés para que el conductor pueda leerlo.","Inviato in inglese così l'autista può leggerlo.","ផ្ញើជាភាសាអង់គ្លេស ដើម្បីឱ្យអ្នកបើកបរអាចអានបាន។","Отправляется на английском, чтобы водитель мог прочитать."],
+["Copy message","Copier le message","Nachricht kopieren","Copiar mensaje","Copia messaggio","ចម្លងសារ","Копировать сообщение"],
+["Taxi & private tours · Siem Reap, Cambodia","Taxi et circuits privés · Siem Reap, Cambodge","Taxi & private Touren · Siem Reap, Kambodscha","Taxi y tours privados · Siem Reap, Camboya","Taxi e tour privati · Siem Reap, Cambogia","តាក់ស៊ី និងដំណើរកម្សាន្តឯកជន · សៀមរាប កម្ពុជា","Такси и частные туры · Сиемреап, Камбоджа"],
+["Open every day, early sunrise pickups too.","Ouvert tous les jours, départs avant le lever du soleil possibles.","Täglich geöffnet, auch Abholung zum Sonnenaufgang.","Abierto todos los días, también recogidas al amanecer.","Aperti tutti i giorni, anche ritiri per l'alba.","បើកជារៀងរាល់ថ្ងៃ ទទួលពេលព្រឹកព្រលឹមសម្រាប់ថ្ងៃរះក៏បាន។","Работаем каждый день, в том числе выезд на рассвет."],
+["Message copied. Paste it into your chat.","Message copié. Collez-le dans votre discussion.","Nachricht kopiert. Fügen Sie sie in Ihren Chat ein.","Mensaje copiado. Pégalo en tu chat.","Messaggio copiato. Incollalo nella chat.","បានចម្លងសារ។ សូមបិទភ្ជាប់ក្នុងការជជែករបស់អ្នក។","Сообщение скопировано. Вставьте его в чат."],
+["Could not copy. Select the message above and copy it.","Copie impossible. Sélectionnez le message ci-dessus et copiez-le.","Kopieren nicht möglich. Markieren Sie die Nachricht oben und kopieren Sie sie.","No se pudo copiar. Selecciona el mensaje de arriba y cópialo.","Copia non riuscita. Seleziona il messaggio qui sopra e copialo.","មិនអាចចម្លងបានទេ។ សូមជ្រើសរើសសារខាងលើ ហើយចម្លង។","Не удалось скопировать. Выделите сообщение выше и скопируйте."],
+["Angkor Wat sunrise","Lever du soleil à Angkor Wat","Sonnenaufgang am Angkor Wat","Amanecer en Angkor Wat","Alba ad Angkor Wat","ថ្ងៃរះនៅអង្គរវត្ត","Рассвет в Ангкор-Ват"],
+["Grand circuit","Grand circuit","Große Tempelrunde","Gran circuito","Grande circuito","ដំណើរផ្លូវធំ","Большой круг"],
+["Bayon and Ta Prohm","Bayon et Ta Prohm","Bayon und Ta Prohm","Bayon y Ta Prohm","Bayon e Ta Prohm","បាយ័ន និងតាព្រហ្ម","Байон и Та-Пром"],
+["Banteay Srei and countryside","Banteay Srei et campagne","Banteay Srei und Landschaft","Banteay Srei y campo","Banteay Srei e campagna","បន្ទាយស្រី និងជនបទ","Бантеайсрей и сельская местность"],
+["Tonle Sap floating village","Village flottant du Tonlé Sap","Schwimmendes Dorf am Tonle Sap","Pueblo flotante del Tonle Sap","Villaggio galleggiante del Tonle Sap","ភូមិបណ្ដែតទឹកទន្លេសាប","Плавучая деревня на Тонлесапе"],
+["Phnom Kulen waterfall","Cascade du Phnom Kulen","Wasserfall am Phnom Kulen","Cascada de Phnom Kulen","Cascata di Phnom Kulen","ទឹកជ្រោះភ្នំគូលែន","Водопад Пном-Кулен"],
+["Beng Mealea jungle temple","Beng Mealea, temple dans la jungle","Beng Mealea, Tempel im Dschungel","Beng Mealea, templo en la selva","Beng Mealea, tempio nella giungla","ប្រាសាទបឹងមាលា ក្នុងព្រៃ","Храм Бенг-Меалеа в джунглях"],
+["Sunrise over the towers, then breakfast and the small circuit.","Lever du soleil sur les tours, puis petit-déjeuner et petit circuit.","Sonnenaufgang über den Türmen, dann Frühstück und die kleine Runde.","Amanecer sobre las torres, luego desayuno y el circuito pequeño.","Alba sulle torri, poi colazione e il piccolo circuito.","ថ្ងៃរះពីលើប៉ម បន្ទាប់មកអាហារពេលព្រឹក និងដំណើរផ្លូវតូច។","Рассвет над башнями, затем завтрак и малый круг."],
+["Preah Khan, Neak Pean, Ta Som and East Mebon in one long day.","Preah Khan, Neak Pean, Ta Som et l'East Mebon en une longue journée.","Preah Khan, Neak Pean, Ta Som und East Mebon an einem langen Tag.","Preah Khan, Neak Pean, Ta Som y East Mebon en un día largo.","Preah Khan, Neak Pean, Ta Som ed East Mebon in una lunga giornata.","ព្រះខ័ន នាគព័ន្ធ តាសោម និងមេបុណ្យខាងកើត ក្នុងមួយថ្ងៃពេញ។","Преах-Кхан, Неак-Пеан, Та-Сом и Восточный Мебон за один долгий день."],
+["The smiling faces and the temple held by giant tree roots.","Les visages souriants et le temple pris dans d'immenses racines.","Die lächelnden Gesichter und der Tempel in riesigen Baumwurzeln.","Los rostros sonrientes y el templo atrapado por raíces gigantes.","I volti sorridenti e il tempio avvolto da radici giganti.","មុខញញឹម និងប្រាសាទដែលត្រូវបានឫសឈើយក្សឱបក្រសោប។","Улыбающиеся лики и храм в объятиях гигантских корней."],
+["Pink sandstone carvings, a landmine museum and rice-field villages.","Sculptures en grès rose, un musée des mines et des villages au milieu des rizières.","Rosa Sandsteinreliefs, ein Landminenmuseum und Dörfer zwischen Reisfeldern.","Tallas en arenisca rosa, un museo de minas antipersona y pueblos entre arrozales.","Sculture in arenaria rosa, un museo delle mine antiuomo e villaggi tra le risaie.","ចម្លាក់ថ្មភក់ពណ៌ផ្កាឈូក សារមន្ទីរមីន និងភូមិកណ្ដាលវាលស្រែ។","Резьба по розовому песчанику, музей мин и деревни среди рисовых полей."],
+["A boat ride through stilt houses, ending with sunset on the lake.","Balade en bateau entre les maisons sur pilotis, et coucher de soleil sur le lac.","Bootsfahrt zwischen Pfahlhäusern, zum Abschluss Sonnenuntergang am See.","Paseo en barca entre casas sobre pilotes y atardecer en el lago.","Giro in barca tra le palafitte e tramonto sul lago.","ជិះទូកកាត់ផ្ទះសសរស្ដម្ភ ហើយបញ្ចប់ដោយថ្ងៃលិចលើបឹង។","Поездка на лодке мимо домов на сваях и закат на озере."],
+["Cool jungle air, a river of carved lingas and a swim at the falls.","Air frais de la jungle, une rivière de lingas sculptés et une baignade sous la cascade.","Kühle Dschungelluft, ein Fluss mit gemeißelten Lingas und ein Bad am Wasserfall.","Aire fresco de selva, un río de lingas tallados y un baño en la cascada.","Aria fresca della giungla, un fiume di lingam scolpiti e un bagno alla cascata.","ខ្យល់ព្រៃត្រជាក់ ទន្លេនៃលិង្គឆ្លាក់ និងហែលទឹកនៅទឹកជ្រោះ។","Прохладный воздух джунглей, река резных лингамов и купание у водопада."],
+["A huge temple left half-fallen in the forest. Great for exploring.","Un immense temple à moitié effondré dans la forêt. Idéal pour explorer.","Ein riesiger, halb eingestürzter Tempel im Wald. Perfekt zum Erkunden.","Un enorme templo medio derrumbado en el bosque. Ideal para explorar.","Un enorme tempio semicrollato nella foresta. Perfetto da esplorare.","ប្រាសាទដ៏ធំមួយដែលបាក់បែកពាក់កណ្ដាលក្នុងព្រៃ។ ល្អសម្រាប់ដើរស្វែងរក។","Огромный наполовину разрушенный храм в лесу. Отлично для исследования."],
+["Up to 7 people","Jusqu'à 7 personnes","Bis zu 7 Personen","Hasta 7 personas","Fino a 7 persone","រហូតដល់ ៧ នាក់","До 7 человек"],
+["per car","par voiture","pro Auto","por coche","per auto","ក្នុងមួយឡាន","за машину"],
+["Ask about this","Demander","Anfragen","Consultar","Richiedi","សួរអំពីនេះ","Узнать подробнее"],
+["Sunrise, 5:15 am","Lever du soleil, 5h15","Sonnenaufgang, 5:15 Uhr","Amanecer, 5:15","Alba, ore 5:15","ថ្ងៃរះ ម៉ោង ៥:១៥ ព្រឹក","Рассвет, 5:15"],
+["216 stone faces","216 visages de pierre","216 Steingesichter","216 rostros de piedra","216 volti di pietra","មុខថ្ម ២១៦","216 каменных лиц"],
+["Roots and ruins","Racines et ruines","Wurzeln und Ruinen","Raíces y ruinas","Radici e rovine","ឫសឈើ និងបាក់បែក","Корни и руины"],
+["Floating village","Village flottant","Schwimmendes Dorf","Pueblo flotante","Villaggio galleggiante","ភូមិបណ្ដែតទឹក","Плавучая деревня"],
+["Pink sandstone","Grès rose","Rosa Sandstein","Arenisca rosa","Arenaria rosa","ថ្មភក់ពណ៌ផ្កាឈូក","Розовый песчаник"],
+["Waterfall and river","Cascade et rivière","Wasserfall und Fluss","Cascada y río","Cascata e fiume","ទឹកជ្រោះ និងទន្លេ","Водопад и река"],
+["Photo here","Photo ici","Foto hier","Foto aquí","Foto qui","រូបថតនៅទីនេះ","Здесь будет фото"],
+["Photo of the car","Photo de la voiture","Foto vom Auto","Foto del coche","Foto dell'auto","រូបថតឡាន","Фото автомобиля"],
+["Angkor Wat","Angkor Wat","Angkor Wat","Angkor Wat","Angkor Wat","អង្គរវត្ត","Ангкор-Ват"],
+["Bayon","Bayon","Bayon","Bayon","Bayon","បាយ័ន","Байон"],
+["Ta Prohm","Ta Prohm","Ta Prohm","Ta Prohm","Ta Prohm","តាព្រហ្ម","Та-Пром"],
+["Tonle Sap","Tonle Sap","Tonle Sap","Tonle Sap","Tonle Sap","ទន្លេសាប","Тонлесап"],
+["Banteay Srei","Banteay Srei","Banteay Srei","Banteay Srei","Banteay Srei","បន្ទាយស្រី","Бантеайсрей"],
+["Phnom Kulen","Phnom Kulen","Phnom Kulen","Phnom Kulen","Phnom Kulen","ភ្នំគូលែន","Пном-Кулен"],
+["Private driver and local guide","Chauffeur privé et guide local","Privatfahrer und lokaler Guide","Conductor privado y guía local","Autista privato e guida locale","អ្នកបើកបរឯកជន និងមគ្គុទេសក៍ក្នុងស្រុក","Частный водитель и местный гид"],
+["English-speaking · Siem Reap","Anglophone · Siem Reap","Englischsprachig · Siem Reap","Habla inglés · Siem Reap","Parla inglese · Siem Reap","និយាយភាសាអង់គ្លេស · សៀមរាប","Говорит по-английски · Сиемреап"],
+["Available for bookings","Disponible pour les réservations","Für Buchungen verfügbar","Disponible para reservas","Disponibile per prenotazioni","ទទួលកក់បាន","Принимает заказы"],
+["45–60 min","45–60 min","45–60 Min.","45–60 min","45–60 min","៤៥–៦០ នាទី","45–60 мин"],
+["10–15 min","10–15 min","10–15 Min.","10–15 min","10–15 min","១០–១៥ នាទី","10–15 мин"]
 ];
 const DICT = new Map(ROWS.map(r => [r[0], r]));
 const ATTRS = ["placeholder","aria-label","label"];
@@ -687,7 +690,7 @@ function applyLang(lang) {
     if (!p || p.closest("script,style,[data-noi18n]")) continue;
     if (!origText.has(n)) origText.set(n, n.nodeValue);
     const src = origText.get(n), key = src.trim(), row = DICT.get(key);
-    n.nodeValue = row && i > 0 ? src.replace(key, row[i]) : src;
+    n.nodeValue = row && i > 0 && row[i] ? src.replace(key, row[i]) : src;
   }
   document.querySelectorAll("[placeholder],[aria-label],[label]").forEach(el => {
     ATTRS.forEach(a => {
@@ -695,7 +698,7 @@ function applyLang(lang) {
       const k = "o" + a.replace("-", "");
       if (el.dataset[k] === undefined) el.dataset[k] = el.getAttribute(a);
       const row = DICT.get(el.dataset[k]);
-      el.setAttribute(a, row && i > 0 ? row[i] : el.dataset[k]);
+      el.setAttribute(a, row && i > 0 && row[i] ? row[i] : el.dataset[k]);
     });
   });
   refresh();
