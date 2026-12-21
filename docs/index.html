@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+Khmer:wght@600&display=swap" rel="stylesheet">
 <style>
 /* Plan: night jungle green + sunrise gold, one dark hero then light paper sections.
-   Layout: single columnon phones, 2-3 col grids on desktop, sticky contact bar on mobile. */
+   Layout: single column on phones, 2-3 col grids on desktop, sticky contact bar on mobile. */
 :root{
   --night:#0f2a24; --night-2:#173a31; --sun:#f0a030; --lotus:#d6457a;
   --paper:#f4f2ea; --card:#fffdf8; --ink:#14231f; --muted:#5a6a64; --line:#dcd8c9;
@@ -154,7 +154,14 @@ section.block{padding:72px 0}
 
 .car{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
 @media (min-width:860px){.car{grid-template-columns:1.1fr 1fr;gap:56px}}
-.car .art{border-radius:22px;aspect-ratio:4/3}
+.alt{background:#ebe7d9}
+.fleet{display:grid;gap:16px}
+@media (min-width:640px) and (max-width:859px){.fleet{grid-template-columns:1fr 1fr}}
+.fleet figure{margin:0;min-width:0}
+.fleet .art{border-radius:18px;aspect-ratio:16/10}
+.fleet figcaption{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.fleet figcaption b{font:800 1.25rem var(--display);letter-spacing:-.01em}
+.fleet figcaption span{color:var(--muted);font-size:.95rem}
 .checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .checks li{display:flex;gap:10px;align-items:flex-start}
 .checks li::before{content:"";flex:0 0 20px;height:20px;margin-top:3px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='%231b1305' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -208,7 +215,7 @@ footer b{color:#fff;font-family:var(--display)}
     <a class="brand" href="#top"><b>Siem Reap Driver</b><span>Taxi &amp; private tours</span></a>
     <div class="right">
       <nav aria-label="Main">
-        <a href="#tours">Tours</a><a href="#sights">Sights</a><a href="#taxi">Taxi</a><a href="#book">Contact</a>
+        <a href="#taxi">Cars</a><a href="#tours">Tours</a><a href="#sights">Sights</a><a href="#book">Contact</a>
       </nav>
       <select class="lang" id="lang" aria-label="Language" data-noi18n>
         <option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option>
@@ -241,6 +248,33 @@ footer b{color:#fff;font-family:var(--display)}
       <li><b>English</b><span>Your driver speaks it and helps as a guide</span></li>
       <li><b>On time</b><span>Hotel pickup in Siem Reap</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="block alt" id="taxi">
+  <div class="wrap">
+    <div class="car">
+      <div>
+        <div class="eyebrow">Taxi and transfers</div>
+        <h2>Room for 7, and your bags.</h2>
+        <p class="sub">A clean air-con car with space for seven people and luggage. Good for big families, friends travelling together, and anyone who wants one driver for the whole trip.</p>
+        <ul class="checks">
+          <li>Airport pickup with your name on a sign</li>
+          <li>Free bottled water and phone charging</li>
+          <li>Stops on the road to Phnom Penh for food, photos and toilets</li>
+          <li>Child seat on request</li>
+        </ul>
+      </div>
+      <div class="fleet" id="fleet"></div>
+    </div>
+
+    <div class="routes" role="region" aria-label="Taxi prices" tabindex="0">
+      <table>
+        <thead><tr><th>Route</th><th>Time</th><th>Per car (1 to 7 people)</th></tr></thead>
+        <tbody id="routeBody"></tbody>
+      </table>
+    </div>
+    <span class="tag-sample">Sample prices and times. Replace with the real ones.</span>
   </div>
 </section>
 
@@ -278,36 +312,6 @@ footer b{color:#fff;font-family:var(--display)}
       </div>
     </div>
     <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery of sights"></div>
-  </div>
-</section>
-
-<section class="block" id="taxi">
-  <div class="wrap">
-    <div class="car">
-      <div class="art g-day" role="img" aria-label="Photo of the car goes here">
-        <span class="ph">Photo of the car</span>
-        <svg viewBox="0 0 400 200" aria-hidden="true" style="height:70%"><use href="#s-road"/></svg>
-      </div>
-      <div>
-        <div class="eyebrow">Taxi and transfers</div>
-        <h2>Room for 7, and your bags.</h2>
-        <p class="sub">A clean air-con car with space for seven people and luggage. Good for big families, friends travelling together, and anyone who wants one driver for the whole trip.</p>
-        <ul class="checks">
-          <li>Airport pickup with your name on a sign</li>
-          <li>Free bottled water and phone charging</li>
-          <li>Stops on the road to Phnom Penh for food, photos and toilets</li>
-          <li>Child seat on request</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="routes" role="region" aria-label="Taxi prices" tabindex="0">
-      <table>
-        <thead><tr><th>Route</th><th>Time</th><th>Per car (1 to 7 people)</th></tr></thead>
-        <tbody id="routeBody"></tbody>
-      </table>
-    </div>
-    <span class="tag-sample">Sample prices and times. Replace with the real ones.</span>
   </div>
 </section>
 
@@ -400,6 +404,10 @@ const SIGHTS = [
   {name:"Banteay Srei", sub:"Pink sandstone", scene:"g-dusk", sym:"s-towers"},
   {name:"Phnom Kulen", sub:"Waterfall and river", scene:"g-green", sym:"s-trees"}
 ];
+const CARS = [
+  {name:"Toyota Alphard", note:"Roomy, comfortable and easy to get into. Great for long rides.", scene:"g-day", sym:"s-road"},
+  {name:"Toyota Lexus", note:"Smooth, quiet and comfortable. A premium way to travel.", scene:"g-dusk", sym:"s-road"}
+];
 const ROUTES = [
   {id:"airport", name:"Siem Reap airport to hotel", time:"45–60 min", price:25},
   {id:"town", name:"Hotel to Siem Reap bus station or Pub Street", time:"10–15 min", price:5},
@@ -433,6 +441,9 @@ $("tourGrid").innerHTML = TOURS.map(t => `
 
 $("strip").innerHTML = SIGHTS.map(s => `
   <figure>${scene(s)}<figcaption>${s.name}<small>${s.sub}</small></figcaption></figure>`).join("");
+
+$("fleet").innerHTML = CARS.map(c => `
+  <figure>${scene(c)}<figcaption><b>${c.name}</b><span>${c.note}</span></figcaption></figure>`).join("");
 
 $("routeBody").innerHTML = ROUTES.map(r => `
   <tr class="${r.pp ? "pp" : ""}"><td>${r.name}</td><td>${r.time}</td><td><b>$${r.price}</b></td></tr>`).join("");
@@ -522,6 +533,9 @@ $("sendTg").addEventListener("click", () => { copyMsg(); });
 const LANGS = ["en","fr","de","es","it"];
 const ROWS = [
 ["Taxi & private tours","Taxi et circuits privés","Taxi & private Touren","Taxi y tours privados","Taxi e tour privati"],
+["Cars","Voitures","Autos","Coches","Auto"],
+["Roomy, comfortable and easy to get into. Great for long rides.","Spacieux, confortable et facile d'accès. Idéal pour les longs trajets.","Geräumig, bequem und mit leichtem Einstieg. Ideal für lange Fahrten.","Espacioso, cómodo y fácil de subir. Ideal para viajes largos.","Spazioso, comodo e facile da salire. Ideale per i viaggi lunghi."],
+["Smooth, quiet and comfortable. A premium way to travel.","Souple, silencieuse et confortable. Une façon haut de gamme de voyager.","Ruhig, laufruhig und komfortabel. Reisen in gehobener Klasse.","Suave, silencioso y cómodo. Una forma premium de viajar.","Fluida, silenziosa e confortevole. Un modo premium di viaggiare."],
 ["Tours","Circuits","Touren","Tours","Tour"],
 ["Sights","Sites","Sehenswürdigkeiten","Lugares","Luoghi"],
 ["Contact","Contact","Kontakt","Contacto","Contatti"],
