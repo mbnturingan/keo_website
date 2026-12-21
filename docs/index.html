@@ -225,7 +225,8 @@ footer{background:#0a1a16;color:rgba(255,255,255,.75);padding:36px 0 110px;font-
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff;font-family:var(--display)}
 
-.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,22,.94);backdrop-filter:blur(8px)}
+.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,22,.94);backdrop-filter:blur(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s}
+.dock.is-hidden{opacity:0;transform:translateY(100%);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
 .dock .btn{flex:1;justify-content:center;padding:.7rem .5rem}
 @media (min-width:860px){.dock{display:none}footer{padding-bottom:36px}}
 </style>
@@ -238,7 +239,7 @@ footer b{color:#fff;font-family:var(--display)}
         <a href="#taxi">Cars</a><a href="#tours">Tours</a><a href="#sights">Sights</a><a href="#book">Contact</a>
       </nav>
       <select class="lang" id="lang" aria-label="Language" data-noi18n>
-        <option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="km">ភាសាខ្មែរ</option><option value="ru">Русский</option>
+        <option value="en">English</option><option value="km">ភាសាខ្មែរ</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option>
       </select>
     </div>
   </div>
@@ -394,7 +395,7 @@ footer b{color:#fff;font-family:var(--display)}
   </div>
 </footer>
 
-<div class="dock" aria-label="Quick contact">
+<div class="dock is-hidden" aria-label="Quick contact" aria-hidden="true" inert>
   <a class="btn btn-sun" href="#" data-go="wa">WhatsApp</a>
   <a class="btn btn-ghost" href="#book">Book a ride</a>
 </div>
@@ -545,6 +546,25 @@ async function copyMsg() {
   catch (e) { $("toast").textContent = T("Could not copy. Select the message above and copy it."); return false; }
 }
 $("copyBtn").addEventListener("click", copyMsg);
+
+const dock = document.querySelector(".dock");
+const heroActions = document.querySelector(".hero .cta");
+const bookForm = $("bookForm");
+const setDockHidden = isHidden => {
+  dock.classList.toggle("is-hidden", isHidden);
+  dock.setAttribute("aria-hidden", String(isHidden));
+  dock.inert = isHidden;
+};
+if ("IntersectionObserver" in window) {
+  const dockVisibility = new Map([[heroActions, false], [bookForm, false]]);
+  const dockObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => dockVisibility.set(entry.target, entry.isIntersecting));
+    setDockHidden([...dockVisibility.values()].some(Boolean));
+  });
+  dockVisibility.forEach((_, target) => dockObserver.observe(target));
+} else {
+  setDockHidden(false);
+}
 
 /* ==== Languages: rows are [English, French, German, Spanish, Italian, Khmer, Russian] ====
    Any English text on the page that matches a row is swapped. To add a language,
