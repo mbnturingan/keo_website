@@ -225,8 +225,7 @@ footer{background:#0a1a16;color:rgba(255,255,255,.75);padding:36px 0 110px;font-
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff;font-family:var(--display)}
 
-.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,22,.94);backdrop-filter:blur(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s}
-.dock.is-hidden{opacity:0;transform:translateY(100%);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,22,.94);backdrop-filter:blur(8px)}
 .dock .btn{flex:1;justify-content:center;padding:.7rem .5rem}
 @media (min-width:860px){.dock{display:none}footer{padding-bottom:36px}}
 </style>
@@ -239,7 +238,7 @@ footer b{color:#fff;font-family:var(--display)}
         <a href="#taxi">Cars</a><a href="#tours">Tours</a><a href="#sights">Sights</a><a href="#book">Contact</a>
       </nav>
       <select class="lang" id="lang" aria-label="Language" data-noi18n>
-        <option value="en">English</option><option value="km">ភាសាខ្មែរ</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option>
+        <option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="km">ភាសាខ្មែរ</option><option value="ru">Русский</option>
       </select>
     </div>
   </div>
@@ -395,7 +394,7 @@ footer b{color:#fff;font-family:var(--display)}
   </div>
 </footer>
 
-<div class="dock is-hidden" aria-label="Quick contact" aria-hidden="true" inert>
+<div class="dock" aria-label="Quick contact">
   <a class="btn btn-sun" href="#" data-go="wa">WhatsApp</a>
   <a class="btn btn-ghost" href="#book">Book a ride</a>
 </div>
@@ -434,11 +433,20 @@ const CARS = [
 ];
 const ROUTES = [
   {id:"airport", name:"Siem Reap airport to hotel", time:"45–60 min", price:25},
+  {id:"airport-out", name:"Hotel to airport", time:"45–60 min", price:25},
   {id:"town", name:"Hotel to Siem Reap bus station or Pub Street", time:"10–15 min", price:5},
   {id:"pp", name:"Siem Reap to Phnom Penh", time:"5.5–6 hours", price:100, pp:true},
   {id:"btb", name:"Siem Reap to Battambang", time:"3 hours", price:75},
   {id:"border", name:"Siem Reap to Poipet (Thai border)", time:"2.5 hours", price:70}
 ];
+
+/* ==== BOOKING FORM: which options appear in "What do you need?" ====
+   Only the ids listed here are shown, in this order (taxi first, then tours).
+   Everything else stays on the page but is hidden from the form.
+   To show a hidden one again, add its id: tours = sunrise, grand, bayon, srei, tonle, kulen, beng
+   routes = airport, airport-out, town, pp, btb, border */
+const FORM_ROUTES = ["airport", "airport-out"];
+const FORM_TOURS  = ["sunrise", "tonle", "kulen"];
 
 /* ==== Rendering ==== */
 const $ = id => document.getElementById(id);
@@ -474,8 +482,8 @@ $("routeBody").innerHTML = ROUTES.map(r => `
   <tr class="${r.pp ? "pp" : ""}"><td>${r.name}</td><td>${r.time}</td><td><b>$${r.price}</b></td></tr>`).join("");
 
 $("f-trip").innerHTML =
-  `<optgroup label="Tours">${TOURS.map(t=>`<option value="${t.id}">${t.title}</option>`).join("")}</optgroup>` +
-  `<optgroup label="Taxi and transfers">${ROUTES.map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</optgroup>` +
+  `<optgroup label="Taxi and transfers">${FORM_ROUTES.map(id=>ROUTES.find(r=>r.id===id)).filter(Boolean).map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</optgroup>` +
+  `<optgroup label="Tours">${FORM_TOURS.map(id=>TOURS.find(t=>t.id===id)).filter(Boolean).map(t=>`<option value="${t.id}">${t.title}</option>`).join("")}</optgroup>` +
   `<option value="custom">Something else (write below)</option>`;
 
 /* ==== Filter ==== */
@@ -533,7 +541,14 @@ document.querySelectorAll("#bookForm input, #bookForm select, #bookForm textarea
   el.addEventListener("input", refresh); el.addEventListener("change", refresh);
 });
 document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
-  $("f-trip").value = b.dataset.pick; refresh();
+  const sel = $("f-trip"), id = b.dataset.pick;
+  if ([...sel.options].some(o => o.value === id)) sel.value = id;
+  else {
+    sel.value = "custom";
+    const t = TOURS.find(x => x.id === id);
+    if (t && !$("f-note").value) $("f-note").value = "Interested in: " + t.title;
+  }
+  refresh();
   $("book").scrollIntoView({behavior:"smooth"});
 }));
 const d = new Date(); d.setDate(d.getDate() + 1);
@@ -546,25 +561,6 @@ async function copyMsg() {
   catch (e) { $("toast").textContent = T("Could not copy. Select the message above and copy it."); return false; }
 }
 $("copyBtn").addEventListener("click", copyMsg);
-
-const dock = document.querySelector(".dock");
-const heroActions = document.querySelector(".hero .cta");
-const bookForm = $("bookForm");
-const setDockHidden = isHidden => {
-  dock.classList.toggle("is-hidden", isHidden);
-  dock.setAttribute("aria-hidden", String(isHidden));
-  dock.inert = isHidden;
-};
-if ("IntersectionObserver" in window) {
-  const dockVisibility = new Map([[heroActions, false], [bookForm, false]]);
-  const dockObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => dockVisibility.set(entry.target, entry.isIntersecting));
-    setDockHidden([...dockVisibility.values()].some(Boolean));
-  });
-  dockVisibility.forEach((_, target) => dockObserver.observe(target));
-} else {
-  setDockHidden(false);
-}
 
 /* ==== Languages: rows are [English, French, German, Spanish, Italian, Khmer, Russian] ====
    Any English text on the page that matches a row is swapped. To add a language,
@@ -691,7 +687,8 @@ const ROWS = [
 ["English-speaking · Siem Reap","Anglophone · Siem Reap","Englischsprachig · Siem Reap","Habla inglés · Siem Reap","Parla inglese · Siem Reap","និយាយភាសាអង់គ្លេស · សៀមរាប","Говорит по-английски · Сиемреап"],
 ["Available for bookings","Disponible pour les réservations","Für Buchungen verfügbar","Disponible para reservas","Disponibile per prenotazioni","ទទួលកក់បាន","Принимает заказы"],
 ["45–60 min","45–60 min","45–60 Min.","45–60 min","45–60 min","៤៥–៦០ នាទី","45–60 мин"],
-["10–15 min","10–15 min","10–15 Min.","10–15 min","10–15 min","១០–១៥ នាទី","10–15 мин"]
+["10–15 min","10–15 min","10–15 Min.","10–15 min","10–15 min","១០–១៥ នាទី","10–15 мин"],
+["Hotel to airport","Hôtel vers l'aéroport","Hotel zum Flughafen","Hotel al aeropuerto","Hotel all'aeroporto","សណ្ឋាគារទៅអាកាសយានដ្ឋាន","Отель — аэропорт"]
 ];
 const DICT = new Map(ROWS.map(r => [r[0], r]));
 const ATTRS = ["placeholder","aria-label","label"];
