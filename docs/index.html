@@ -185,6 +185,12 @@ section.block{padding:72px 0}
 .book{background:linear-gradient(180deg,var(--paper),#e9e5d6)}
 .bookgrid{display:grid;gap:34px;grid-template-columns:1fr}
 @media (min-width:900px){.bookgrid{grid-template-columns:1fr 1.1fr;gap:56px}}
+.driver-profile{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;margin:22px 0 18px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.driver-profile img{width:112px;height:112px;border-radius:16px;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 24px rgba(15,42,36,.14);background:var(--night)}
+.driver-profile h4{font:800 1.35rem var(--display);margin:0 0 4px}
+.driver-profile p{color:var(--muted);font-size:.92rem}
+.driver-profile .badge{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:#fff2cf;color:#6d4b00;font-size:.78rem;font-weight:700}
+@media (max-width:420px){.driver-profile{grid-template-columns:92px 1fr}.driver-profile img{width:92px;height:92px}}
 .who{display:grid;gap:12px;margin-top:26px}
 .who a,.who div{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}
 .who a:hover{border-color:var(--ink)}
@@ -194,6 +200,7 @@ form.card{background:var(--card);border:1px solid var(--line);border-radius:20px
 form.card .full{grid-column:1/-1}
 label{font:700 .85rem var(--body);display:block;margin-bottom:5px}
 input,select,textarea{width:100%;font:400 1rem var(--body);padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+select{appearance:none;-webkit-appearance:none;padding-right:2.75rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314231f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/12px no-repeat}
 textarea{min-height:84px;resize:vertical}
 .send{display:grid;gap:10px;grid-template-columns:1fr}
 @media (min-width:520px){.send{grid-template-columns:repeat(2,1fr)}}
@@ -331,6 +338,14 @@ footer b{color:#fff;font-family:var(--display)}
     <div class="bookgrid" style="margin-top:44px">
       <div>
         <h3 style="font-size:1.7rem">Talk to the driver</h3>
+        <div class="driver-profile">
+          <img src="photos/driver.webp" alt="Keo Dara, private driver" width="112" height="112">
+          <div>
+            <h4>Keo Dara</h4>
+            <p>Private driver and local guide<br>English-speaking · Siem Reap</p>
+            <span class="badge">Available for bookings</span>
+          </div>
+        </div>
         <div class="who">
           <a href="#" id="lnkWa"><i>WhatsApp</i><span id="txtWa"></span></a>
           <a href="#" id="lnkFacebook" target="_blank" rel="noopener noreferrer"><i>Facebook</i><span>keo.dara.965</span></a>
@@ -375,7 +390,7 @@ footer b{color:#fff;font-family:var(--display)}
 <script>
 /* ==== CONFIG: put the real details here ==== */
 const CONFIG = {
-  driver: "the driver",
+  driver: "Keo Dara",
   whatsapp: "855 10 403 318",        // country code + number, no + or spaces
   facebook: "https://www.facebook.com/keo.dara.965"
 };
