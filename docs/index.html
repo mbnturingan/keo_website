@@ -433,13 +433,14 @@ const CARS = [
   {name:"Toyota Alphard", note:"Roomy, comfortable and easy to get into. Great for long rides.", photo:"photos/car/alphard.webp", scene:"g-day", sym:"s-road"},
   {name:"Toyota Lexus", note:"Smooth, quiet and comfortable. A premium way to travel.", photo:"photos/car/lexus.webp", scene:"g-dusk", sym:"s-road"}
 ];
+/* A route with  hidden:true  is not shown in the taxi price table. Remove that flag to show it again. */
 const ROUTES = [
-  {id:"airport", name:"Siem Reap airport to hotel", time:"45–60 min", price:25},
-  {id:"airport-out", name:"Hotel to Siem Reap airport", time:"45–60 min", price:25},
-  {id:"town", name:"Hotel to Siem Reap bus station or Pub Street", time:"10–15 min", price:5},
-  {id:"pp", name:"Siem Reap to Phnom Penh", time:"5.5–6 hours", price:100, pp:true},
-  {id:"btb", name:"Siem Reap to Battambang", time:"3 hours", price:75},
-  {id:"border", name:"Siem Reap to Poipet (Thai border)", time:"2.5 hours", price:70}
+  {id:"airport", name:"Siem Reap airport to hotel", time:"40–50 min", price:25},
+  {id:"airport-out", name:"Hotel to Siem Reap airport", time:"40–50 min", price:25},
+  {id:"town", hidden:true, name:"Hotel to Siem Reap bus station or Pub Street", time:"10–15 min", price:5},
+  {id:"pp", hidden:true, name:"Siem Reap to Phnom Penh", time:"5.5–6 hours", price:100, pp:true},
+  {id:"btb", hidden:true, name:"Siem Reap to Battambang", time:"3 hours", price:75},
+  {id:"border", hidden:true, name:"Siem Reap to Poipet (Thai border)", time:"2.5 hours", price:70}
 ];
 
 /* ==== BOOKING FORM: which options appear in "What do you need?" ====
@@ -483,7 +484,7 @@ $("strip").innerHTML = SIGHTS.map(s => `
 $("fleet").innerHTML = CARS.map(c => `
   <figure>${scene(c)}<figcaption><b>${c.name}</b><span>${c.note}</span></figcaption></figure>`).join("");
 
-$("routeBody").innerHTML = ROUTES.map(r => `
+$("routeBody").innerHTML = ROUTES.filter(r => !r.hidden).map(r => `
   <tr class="${r.pp ? "pp" : ""}"><td>${r.name}</td><td>${r.time}</td><td><b>$${r.price}</b></td></tr>`).join("");
 
 $("f-trip").innerHTML =
@@ -709,7 +710,7 @@ const ROWS = [
 ["Private driver and local guide","Chauffeur privé et guide local","Privatfahrer und lokaler Guide","Conductor privado y guía local","Autista privato e guida locale","អ្នកបើកបរឯកជន និងមគ្គុទេសក៍ក្នុងស្រុក","Частный водитель и местный гид"],
 ["English-speaking · Siem Reap","Anglophone · Siem Reap","Englischsprachig · Siem Reap","Habla inglés · Siem Reap","Parla inglese · Siem Reap","និយាយភាសាអង់គ្លេស · សៀមរាប","Говорит по-английски · Сиемреап"],
 ["Available for bookings","Disponible pour les réservations","Für Buchungen verfügbar","Disponible para reservas","Disponibile per prenotazioni","ទទួលកក់បាន","Принимает заказы"],
-["45–60 min","45–60 min","45–60 Min.","45–60 min","45–60 min","៤៥–៦០ នាទី","45–60 мин"],
+["40–50 min","40–50 min","40–50 Min.","40–50 min","40–50 min","៤០–៥០ នាទី","40–50 мин"],
 ["10–15 min","10–15 min","10–15 Min.","10–15 min","10–15 min","១០–១៥ នាទី","10–15 мин"],
 ["Hotel to Siem Reap airport","Hôtel vers l'aéroport de Siem Reap","Hotel zum Flughafen Siem Reap","Hotel al aeropuerto de Siem Reap","Hotel all'aeroporto di Siem Reap","សណ្ឋាគារទៅអាកាសយានដ្ឋានសៀមរាប","Отель — аэропорт Сиемреапа"]
 ];
