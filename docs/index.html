@@ -158,7 +158,7 @@ section.block{padding:72px 0}
 .arrows{display:flex;gap:8px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}
 .arrows button:hover{background:rgba(255,255,255,.14)}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 6px;margin:0 -20px;scrollbar-width:thin}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:28px 20px 6px;margin:0 -20px;scrollbar-width:thin}
 .strip figure{margin:0;flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
 .strip .art{border-radius:16px;aspect-ratio:4/5}
 .strip figcaption{margin-top:10px;font-weight:700}
@@ -168,10 +168,11 @@ section.block{padding:72px 0}
 @media (min-width:860px){.car{grid-template-columns:1.1fr 1fr;gap:56px}}
 .alt{background:#ebe7d9}
 .fleet{display:grid;gap:16px}
-@media (min-width:640px) and (max-width:859px){.fleet{grid-template-columns:1fr 1fr}}
 .fleet figure{margin:0;min-width:0}
+.fleet-visual{position:relative}
 .fleet .art{border-radius:18px;aspect-ratio:16/10}
 .fleet .art.has-photo{background-color:#fff;background-size:contain;background-repeat:no-repeat}
+.fleet-price{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:999px;background:var(--sun);color:var(--ink);font:800 1.25rem var(--display)}
 .fleet figcaption{margin-top:10px;display:flex;flex-direction:column;gap:2px}
 .fleet figcaption b{font:800 1.25rem var(--display);letter-spacing:-.01em}
 .fleet figcaption span{color:var(--muted);font-size:.95rem}
@@ -208,12 +209,14 @@ section.block{padding:72px 0}
 .who a:hover{border-color:var(--ink)}
 .who i{font-style:normal;font:700 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:76px;flex:0 0 76px}
 .who span{font-weight:700;word-break:break-all}
-form.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form.card>div{min-width:0}
 form.card .full{grid-column:1/-1}
 label{font:700 .85rem var(--body);display:block;margin-bottom:5px}
 input,select,textarea{width:100%;font:400 1rem var(--body);padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
 select{appearance:none;-webkit-appearance:none;padding-right:2.75rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314231f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/12px no-repeat}
 textarea{min-height:84px;resize:vertical}
+@media (max-width:520px){form.card{grid-template-columns:minmax(0,1fr)}}
 .send{display:grid;gap:10px;grid-template-columns:1fr}
 @media (min-width:520px){.send{grid-template-columns:repeat(2,1fr)}}
 .send .btn{justify-content:center;width:100%}
@@ -430,8 +433,7 @@ const SIGHTS = [
   {name:"Phnom Kulen", sub:"Waterfall and river", scene:"g-green", sym:"s-trees"}
 ];
 const CARS = [
-  {name:"Toyota Alphard", note:"Roomy, comfortable and easy to get into. Great for long rides.", photo:"photos/car/alphard.webp", scene:"g-day", sym:"s-road"},
-  {name:"Toyota Lexus", note:"Smooth, quiet and comfortable. A premium way to travel.", photo:"photos/car/lexus.webp", scene:"g-dusk", sym:"s-road"}
+  {name:"Toyota Alphard", note:"Roomy, comfortable and easy to get into. Great for long rides.", price:30, photo:"photos/car/alphard.webp", scene:"g-day", sym:"s-road"}
 ];
 /* A route with  hidden:true  is not shown in the taxi price table. Remove that flag to show it again. */
 const ROUTES = [
@@ -482,7 +484,7 @@ $("strip").innerHTML = SIGHTS.map(s => `
   <figure>${scene(s)}<figcaption>${s.name}<small>${s.sub}</small></figcaption></figure>`).join("");
 
 $("fleet").innerHTML = CARS.map(c => `
-  <figure>${scene(c)}<figcaption><b>${c.name}</b><span>${c.note}</span></figcaption></figure>`).join("");
+  <figure><div class="fleet-visual">${scene(c)}<span class="fleet-price">$${c.price}</span></div><figcaption><b>${c.name}</b><span>${c.note}</span></figcaption></figure>`).join("");
 
 $("routeBody").innerHTML = ROUTES.filter(r => !r.hidden).map(r => `
   <tr class="${r.pp ? "pp" : ""}"><td>${r.name}</td><td>${r.time}</td><td><b>$${r.price}</b></td></tr>`).join("");
