@@ -225,7 +225,8 @@ footer{background:#0a1a16;color:rgba(255,255,255,.75);padding:36px 0 110px;font-
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff;font-family:var(--display)}
 
-.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,22,.94);backdrop-filter:blur(8px)}
+.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,22,.94);backdrop-filter:blur(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s}
+.dock.is-hidden{opacity:0;transform:translateY(100%);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
 .dock .btn{flex:1;justify-content:center;padding:.7rem .5rem}
 @media (min-width:860px){.dock{display:none}footer{padding-bottom:36px}}
 </style>
@@ -394,7 +395,7 @@ footer b{color:#fff;font-family:var(--display)}
   </div>
 </footer>
 
-<div class="dock" aria-label="Quick contact">
+<div class="dock is-hidden" aria-label="Quick contact" aria-hidden="true" inert>
   <a class="btn btn-sun" href="#" data-go="wa">WhatsApp</a>
   <a class="btn btn-ghost" href="#book">Book a ride</a>
 </div>
@@ -408,16 +409,17 @@ const CONFIG = {
 };
 
 /* ==== CONTENT: edit tours and routes here ====
+   A tour with  hidden:true  is not shown as a card. Remove that flag to show it again.
    To use real photos, add  photo:"photos/angkor-wat.jpg"  to a tour or sight.
    The picture replaces the colour scene automatically. */
 const TOURS = [
-  {id:"sunrise", cat:"temples", title:"Angkor Wat sunrise", scene:"g-dawn", sym:"s-towers", time:"5:00–11:00", note:"Sunrise over the towers, then breakfast and the small circuit.", price:35},
-  {id:"grand", cat:"temples", title:"Grand circuit", scene:"g-day", sym:"s-face", time:"8:00–16:00", note:"Preah Khan, Neak Pean, Ta Som and East Mebon in one long day.", price:40},
-  {id:"bayon", cat:"temples", title:"Bayon and Ta Prohm", scene:"g-heat", sym:"s-face", time:"8:00–14:00", note:"The smiling faces and the temple held by giant tree roots.", price:38},
-  {id:"srei", cat:"nature", title:"Banteay Srei and countryside", scene:"g-green", sym:"s-trees", time:"8:00–15:00", note:"Pink sandstone carvings, a landmine museum and rice-field villages.", price:48},
+  {id:"sunrise", cat:"temples", title:"Angkor Wat", scene:"g-dawn", sym:"s-towers", time:"5:00–11:00", note:"Sunrise over the towers, then breakfast and the small circuit.", price:35},
+  {id:"grand", hidden:true, cat:"temples", title:"Grand circuit", scene:"g-day", sym:"s-face", time:"8:00–16:00", note:"Preah Khan, Neak Pean, Ta Som and East Mebon in one long day.", price:40},
+  {id:"bayon", hidden:true, cat:"temples", title:"Bayon and Ta Prohm", scene:"g-heat", sym:"s-face", time:"8:00–14:00", note:"The smiling faces and the temple held by giant tree roots.", price:38},
+  {id:"srei", hidden:true, cat:"nature", title:"Banteay Srei and countryside", scene:"g-green", sym:"s-trees", time:"8:00–15:00", note:"Pink sandstone carvings, a landmine museum and rice-field villages.", price:48},
   {id:"tonle", cat:"nature", title:"Tonle Sap floating village", scene:"g-water", sym:"s-lake", time:"13:00–18:00", note:"A boat ride through stilt houses, ending with sunset on the lake.", price:42},
   {id:"kulen", cat:"far", title:"Phnom Kulen waterfall", scene:"g-green", sym:"s-trees", time:"7:00–16:00", note:"Cool jungle air, a river of carved lingas and a swim at the falls.", price:60},
-  {id:"beng", cat:"far", title:"Beng Mealea jungle temple", scene:"g-dusk", sym:"s-trees", time:"7:00–16:00", note:"A huge temple left half-fallen in the forest. Great for exploring.", price:65}
+  {id:"beng", hidden:true, cat:"far", title:"Beng Mealea jungle temple", scene:"g-dusk", sym:"s-trees", time:"7:00–16:00", note:"A huge temple left half-fallen in the forest. Great for exploring.", price:65}
 ];
 const SIGHTS = [
   {name:"Angkor Wat", sub:"Sunrise, 5:15 am", scene:"g-dawn", sym:"s-towers"},
@@ -433,7 +435,7 @@ const CARS = [
 ];
 const ROUTES = [
   {id:"airport", name:"Siem Reap airport to hotel", time:"45–60 min", price:25},
-  {id:"airport-out", name:"Hotel to airport", time:"45–60 min", price:25},
+  {id:"airport-out", name:"Hotel to Siem Reap airport", time:"45–60 min", price:25},
   {id:"town", name:"Hotel to Siem Reap bus station or Pub Street", time:"10–15 min", price:5},
   {id:"pp", name:"Siem Reap to Phnom Penh", time:"5.5–6 hours", price:100, pp:true},
   {id:"btb", name:"Siem Reap to Battambang", time:"3 hours", price:75},
@@ -448,6 +450,9 @@ const ROUTES = [
 const FORM_ROUTES = ["airport", "airport-out"];
 const FORM_TOURS  = ["sunrise", "tonle", "kulen"];
 
+/* Set to true to show the time and "Up to 7 people" tags on the tour cards */
+const SHOW_CARD_META = false;
+
 /* ==== Rendering ==== */
 const $ = id => document.getElementById(id);
 const scene = (t, cls) => {
@@ -458,12 +463,12 @@ const scene = (t, cls) => {
   return `<div class="art ${t.scene}${photoClass}"${style} role="img" aria-label="${t.title || t.name}">${ph}${svg}</div>`;
 };
 
-$("tourGrid").innerHTML = TOURS.map(t => `
+$("tourGrid").innerHTML = TOURS.filter(t => !t.hidden).map(t => `
   <article class="tour" data-cat="${t.cat}">
     ${scene(t)}
     <div class="body">
       <h3>${t.title}</h3>
-      <div class="meta"><span>${t.time}</span><span>Up to 7 people</span></div>
+      ${SHOW_CARD_META ? `<div class="meta"><span>${t.time}</span><span>Up to 7 people</span></div>` : ""}
       <p>${t.note}</p>
       <div class="price">
         <div><b>$${t.price}</b><small>per car</small></div>
@@ -562,6 +567,25 @@ async function copyMsg() {
 }
 $("copyBtn").addEventListener("click", copyMsg);
 
+const dock = document.querySelector(".dock");
+const heroActions = document.querySelector(".hero .cta");
+const bookForm = $("bookForm");
+const setDockHidden = isHidden => {
+  dock.classList.toggle("is-hidden", isHidden);
+  dock.setAttribute("aria-hidden", String(isHidden));
+  dock.inert = isHidden;
+};
+if ("IntersectionObserver" in window) {
+  const dockVisibility = new Map([[heroActions, false], [bookForm, false]]);
+  const dockObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => dockVisibility.set(entry.target, entry.isIntersecting));
+    setDockHidden([...dockVisibility.values()].some(Boolean));
+  });
+  dockVisibility.forEach((_, target) => dockObserver.observe(target));
+} else {
+  setDockHidden(false);
+}
+
 /* ==== Languages: rows are [English, French, German, Spanish, Italian, Khmer, Russian] ====
    Any English text on the page that matches a row is swapped. To add a language,
    add a code to LANGS, an <option> in the header, and one more column per row. */
@@ -652,7 +676,6 @@ const ROWS = [
 ["Open every day, early sunrise pickups too.","Ouvert tous les jours, départs avant le lever du soleil possibles.","Täglich geöffnet, auch Abholung zum Sonnenaufgang.","Abierto todos los días, también recogidas al amanecer.","Aperti tutti i giorni, anche ritiri per l'alba.","បើកជារៀងរាល់ថ្ងៃ ទទួលពេលព្រឹកព្រលឹមសម្រាប់ថ្ងៃរះក៏បាន។","Работаем каждый день, в том числе выезд на рассвет."],
 ["Message copied. Paste it into your chat.","Message copié. Collez-le dans votre discussion.","Nachricht kopiert. Fügen Sie sie in Ihren Chat ein.","Mensaje copiado. Pégalo en tu chat.","Messaggio copiato. Incollalo nella chat.","បានចម្លងសារ។ សូមបិទភ្ជាប់ក្នុងការជជែករបស់អ្នក។","Сообщение скопировано. Вставьте его в чат."],
 ["Could not copy. Select the message above and copy it.","Copie impossible. Sélectionnez le message ci-dessus et copiez-le.","Kopieren nicht möglich. Markieren Sie die Nachricht oben und kopieren Sie sie.","No se pudo copiar. Selecciona el mensaje de arriba y cópialo.","Copia non riuscita. Seleziona il messaggio qui sopra e copialo.","មិនអាចចម្លងបានទេ។ សូមជ្រើសរើសសារខាងលើ ហើយចម្លង។","Не удалось скопировать. Выделите сообщение выше и скопируйте."],
-["Angkor Wat sunrise","Lever du soleil à Angkor Wat","Sonnenaufgang am Angkor Wat","Amanecer en Angkor Wat","Alba ad Angkor Wat","ថ្ងៃរះនៅអង្គរវត្ត","Рассвет в Ангкор-Ват"],
 ["Grand circuit","Grand circuit","Große Tempelrunde","Gran circuito","Grande circuito","ដំណើរផ្លូវធំ","Большой круг"],
 ["Bayon and Ta Prohm","Bayon et Ta Prohm","Bayon und Ta Prohm","Bayon y Ta Prohm","Bayon e Ta Prohm","បាយ័ន និងតាព្រហ្ម","Байон и Та-Пром"],
 ["Banteay Srei and countryside","Banteay Srei et campagne","Banteay Srei und Landschaft","Banteay Srei y campo","Banteay Srei e campagna","បន្ទាយស្រី និងជនបទ","Бантеайсрей и сельская местность"],
@@ -688,7 +711,7 @@ const ROWS = [
 ["Available for bookings","Disponible pour les réservations","Für Buchungen verfügbar","Disponible para reservas","Disponibile per prenotazioni","ទទួលកក់បាន","Принимает заказы"],
 ["45–60 min","45–60 min","45–60 Min.","45–60 min","45–60 min","៤៥–៦០ នាទី","45–60 мин"],
 ["10–15 min","10–15 min","10–15 Min.","10–15 min","10–15 min","១០–១៥ នាទី","10–15 мин"],
-["Hotel to airport","Hôtel vers l'aéroport","Hotel zum Flughafen","Hotel al aeropuerto","Hotel all'aeroporto","សណ្ឋាគារទៅអាកាសយានដ្ឋាន","Отель — аэропорт"]
+["Hotel to Siem Reap airport","Hôtel vers l'aéroport de Siem Reap","Hotel zum Flughafen Siem Reap","Hotel al aeropuerto de Siem Reap","Hotel all'aeroporto di Siem Reap","សណ្ឋាគារទៅអាកាសយានដ្ឋានសៀមរាប","Отель — аэропорт Сиемреапа"]
 ];
 const DICT = new Map(ROWS.map(r => [r[0], r]));
 const ATTRS = ["placeholder","aria-label","label"];
