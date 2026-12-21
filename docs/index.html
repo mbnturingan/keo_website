@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siem Reap taxi and tours</title>
-<meta name="claude:search" content="Draft one-page website for a private driver in Siem Reap, Cambodia. Visitors browse temple tours and transfers by 7-seat car, see sample prices, and send a pre-filled booking message by WhatsApp, Telegram or email. Dark jungle-green and sunrise-gold look with an Angkor Wat silhouette. Similar to a tourist taxi and tour landing page.">
+<meta name="claude:search" content="Draft one-page website for a private driver in Siem Reap, Cambodia. Visitors browse temple tours and transfers by 7-seat car, see sample prices, and contact the driver by WhatsApp or Facebook. Dark jungle-green and sunrise-gold look with an Angkor Wat silhouette. Similar to a tourist taxi and tour landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+Khmer:wght@600&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@ a{color:inherit}
 .hero p.lede{max-width:46ch;font-size:1.15rem;opacity:.92}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .sun{position:absolute;z-index:1;right:12%;bottom:34px;width:clamp(140px,26vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe29a 0,#ffbd52 55%,#f0a030 100%);box-shadow:0 0 90px 30px rgba(255,190,80,.45)}
-.skyline{position:relative;z-index:3;display:block;width:min(1000px,120%);margin:-30px auto 0;color:#0a1a16;height:auto;max-width:none;transform:translateX(0)}
+.skyline{position:relative;z-index:3;display:block;width:min(1000px,120%);margin:-30px auto 0;color:#0a1a16;height:auto;max-width:none;transform:translateX(0);pointer-events:none}
 .hero .ground{position:relative;z-index:3;height:46px;background:#0a1a16;margin-top:-2px}
 @media (max-width:759px){.skyline{width:150%;margin-left:-25%}.sun{right:8%;bottom:60px}}
 
@@ -159,6 +159,7 @@ section.block{padding:72px 0}
 @media (min-width:640px) and (max-width:859px){.fleet{grid-template-columns:1fr 1fr}}
 .fleet figure{margin:0;min-width:0}
 .fleet .art{border-radius:18px;aspect-ratio:16/10}
+.fleet .art.has-photo{background-color:#fff;background-size:contain;background-repeat:no-repeat}
 .fleet figcaption{margin-top:10px;display:flex;flex-direction:column;gap:2px}
 .fleet figcaption b{font:800 1.25rem var(--display);letter-spacing:-.01em}
 .fleet figcaption span{color:var(--muted);font-size:.95rem}
@@ -195,7 +196,7 @@ label{font:700 .85rem var(--body);display:block;margin-bottom:5px}
 input,select,textarea{width:100%;font:400 1rem var(--body);padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
 textarea{min-height:84px;resize:vertical}
 .send{display:grid;gap:10px;grid-template-columns:1fr}
-@media (min-width:520px){.send{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:520px){.send{grid-template-columns:repeat(2,1fr)}}
 .send .btn{justify-content:center;width:100%}
 .preview{font-size:.88rem;color:var(--muted);background:#f1eee2;border-radius:10px;padding:12px;white-space:pre-wrap;min-height:60px}
 .toast{font-size:.9rem;font-weight:700;color:#14684d;min-height:1.2em}
@@ -332,9 +333,7 @@ footer b{color:#fff;font-family:var(--display)}
         <h3 style="font-size:1.7rem">Talk to the driver</h3>
         <div class="who">
           <a href="#" id="lnkWa"><i>WhatsApp</i><span id="txtWa"></span></a>
-          <a href="#" id="lnkTg"><i>Telegram</i><span id="txtTg"></span></a>
-          <a href="#" id="lnkMail"><i>Email</i><span id="txtMail"></span></a>
-          <div><i>Phone</i><span id="txtPhone"></span></div>
+          <a href="#" id="lnkFacebook" target="_blank" rel="noopener noreferrer"><i>Facebook</i><span>keo.dara.965</span></a>
         </div>
         <p class="demo-flag" style="margin-top:14px">Demo contact details. Set the real ones in the CONFIG block at the bottom of this file.</p>
       </div>
@@ -351,8 +350,7 @@ footer b{color:#fff;font-family:var(--display)}
         <div class="full"><label>Your message</label><div class="preview" id="preview" aria-live="polite"></div><p class="demo-flag" style="margin-top:6px;color:var(--muted)">Sent in English so the driver can read it.</p></div>
         <div class="full send">
           <a class="btn btn-sun" id="sendWa" href="#">WhatsApp</a>
-          <a class="btn btn-dark" id="sendTg" href="#">Telegram</a>
-          <a class="btn btn-line" id="sendMail" href="#">Email</a>
+          <a class="btn btn-dark" id="sendFacebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
         </div>
         <div class="full"><button class="btn btn-line" type="button" id="copyBtn" style="width:100%;justify-content:center">Copy message</button></div>
         <div class="full toast" id="toast" role="status"></div>
@@ -365,7 +363,7 @@ footer b{color:#fff;font-family:var(--display)}
 <footer>
   <div class="wrap">
     <div><b>Siem Reap Driver</b><br>Taxi &amp; private tours · Siem Reap, Cambodia</div>
-    <div>Open every day, early sunrise pickups too.<br><span id="footContact"></span></div>
+    <div>Open every day, early sunrise pickups too.<br><a id="footWa" href="#">WhatsApp</a> · <a id="footFacebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a></div>
   </div>
 </footer>
 
@@ -378,10 +376,8 @@ footer b{color:#fff;font-family:var(--display)}
 /* ==== CONFIG: put the real details here ==== */
 const CONFIG = {
   driver: "the driver",
-  whatsapp: "85500000000",        // country code + number, no + or spaces
-  telegram: "your_username",      // without @
-  email: "hello@example.com",
-  phoneText: "+855 00 000 000"
+  whatsapp: "855 10 403 318",        // country code + number, no + or spaces
+  facebook: "https://www.facebook.com/keo.dara.965"
 };
 
 /* ==== CONTENT: edit tours and routes here ====
@@ -405,8 +401,8 @@ const SIGHTS = [
   {name:"Phnom Kulen", sub:"Waterfall and river", scene:"g-green", sym:"s-trees"}
 ];
 const CARS = [
-  {name:"Toyota Alphard", note:"Roomy, comfortable and easy to get into. Great for long rides.", scene:"g-day", sym:"s-road"},
-  {name:"Toyota Lexus", note:"Smooth, quiet and comfortable. A premium way to travel.", scene:"g-dusk", sym:"s-road"}
+  {name:"Toyota Alphard", note:"Roomy, comfortable and easy to get into. Great for long rides.", photo:"photos/car/alphard.webp", scene:"g-day", sym:"s-road"},
+  {name:"Toyota Lexus", note:"Smooth, quiet and comfortable. A premium way to travel.", photo:"photos/car/lexus.webp", scene:"g-dusk", sym:"s-road"}
 ];
 const ROUTES = [
   {id:"airport", name:"Siem Reap airport to hotel", time:"45–60 min", price:25},
@@ -419,10 +415,11 @@ const ROUTES = [
 /* ==== Rendering ==== */
 const $ = id => document.getElementById(id);
 const scene = (t, cls) => {
+  const photoClass = t.photo ? " has-photo" : "";
   const style = t.photo ? ` style="background-image:url('${t.photo}')"` : "";
   const svg = t.photo ? "" : `<svg viewBox="0 0 400 200" aria-hidden="true"><use href="#${t.sym}"/></svg>`;
   const ph = t.photo ? "" : `<span class="ph">Photo here</span>`;
-  return `<div class="art ${t.scene}"${style} role="img" aria-label="${t.title || t.name}">${ph}${svg}</div>`;
+  return `<div class="art ${t.scene}${photoClass}"${style} role="img" aria-label="${t.title || t.name}">${ph}${svg}</div>`;
 };
 
 $("tourGrid").innerHTML = TOURS.map(t => `
@@ -472,16 +469,13 @@ strip.addEventListener("keydown", e => {
 
 /* ==== Contact + message builder ==== */
 $("txtWa").textContent = "+" + CONFIG.whatsapp;
-$("txtTg").textContent = "@" + CONFIG.telegram;
-$("txtMail").textContent = CONFIG.email;
-$("txtPhone").textContent = CONFIG.phoneText;
-$("footContact").textContent = CONFIG.phoneText + " · " + CONFIG.email;
-$("lnkTg").href = "https://t.me/" + CONFIG.telegram;
-$("lnkMail").href = "mailto:" + CONFIG.email;
 
-const waBase = "https://wa.me/" + CONFIG.whatsapp;
+const waBase = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "");
 document.querySelectorAll('[data-go="wa"]').forEach(a => a.href = waBase);
 $("lnkWa").href = waBase;
+$("lnkFacebook").href = CONFIG.facebook;
+$("footWa").href = waBase;
+$("footFacebook").href = CONFIG.facebook;
 
 const tripLabel = id => {
   const t = TOURS.find(x => x.id === id), r = ROUTES.find(x => x.id === id);
@@ -505,8 +499,7 @@ function refresh() {
   const m = buildMessage();
   $("preview").textContent = m;
   $("sendWa").href = waBase + "?text=" + encodeURIComponent(m);
-  $("sendMail").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Booking request: " + tripLabel($("f-trip").value)) + "&body=" + encodeURIComponent(m);
-  $("sendTg").href = "https://t.me/" + CONFIG.telegram;
+  $("sendFacebook").href = CONFIG.facebook;
 }
 document.querySelectorAll("#bookForm input, #bookForm select, #bookForm textarea").forEach(el => {
   el.addEventListener("input", refresh); el.addEventListener("change", refresh);
@@ -525,7 +518,6 @@ async function copyMsg() {
   catch (e) { $("toast").textContent = T("Could not copy. Select the message above and copy it."); return false; }
 }
 $("copyBtn").addEventListener("click", copyMsg);
-$("sendTg").addEventListener("click", () => { copyMsg(); });
 
 /* ==== Languages: rows are [English, French, German, Spanish, Italian] ====
    Any English text on the page that matches a row is swapped. To add a language,
@@ -632,8 +624,6 @@ const ROWS = [
 ["Child seat, late arrival, languages...","Siège enfant, arrivée tardive, langues...","Kindersitz, späte Ankunft, Sprachen...","Silla infantil, llegada tarde, idiomas...","Seggiolino, arrivo tardivo, lingue..."],
 ["Something else (write below)","Autre chose (écrire ci-dessous)","Etwas anderes (unten beschreiben)","Otra cosa (escríbelo abajo)","Altro (scrivilo qui sotto)"],
 ["Sent in English so the driver can read it.","Envoyé en anglais pour que le chauffeur puisse le lire.","Wird auf Englisch gesendet, damit der Fahrer es lesen kann.","Se envía en inglés para que el conductor pueda leerlo.","Inviato in inglese così l'autista può leggerlo."],
-["Email","E-mail","E-Mail","Correo","Email"],
-["Phone","Téléphone","Telefon","Teléfono","Telefono"],
 ["Copy message","Copier le message","Nachricht kopieren","Copiar mensaje","Copia messaggio"],
 ["Taxi & private tours · Siem Reap, Cambodia","Taxi et circuits privés · Siem Reap, Cambodge","Taxi & private Touren · Siem Reap, Kambodscha","Taxi y tours privados · Siem Reap, Camboya","Taxi e tour privati · Siem Reap, Cambogia"],
 ["Open every day, early sunrise pickups too.","Ouvert tous les jours, départs avant le lever du soleil possibles.","Täglich geöffnet, auch Abholung zum Sonnenaufgang.","Abierto todos los días, también recogidas al amanecer.","Aperti tutti i giorni, anche ritiri per l'alba."],
