@@ -131,6 +131,7 @@ section.block{padding:72px 0}
 .tour{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .tour[hidden]{display:none}
 .art{position:relative;aspect-ratio:16/10;background-size:cover;background-position:center;color:rgba(10,26,22,.78);display:flex;align-items:flex-end;overflow:hidden}
+.tour .art.has-photo{aspect-ratio:3/2;background-color:var(--card);background-size:contain;background-repeat:no-repeat}
 .art svg{position:absolute;inset:auto 0 0 0;width:100%;height:78%}
 .art .ph{position:absolute;top:10px;left:10px;font:700 .68rem var(--body);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.82);color:#1b2b26;padding:3px 8px;border-radius:999px}
 .g-dawn{background:linear-gradient(180deg,#f7c06b,#f08a4b 60%,#d6457a)}
@@ -199,11 +200,17 @@ section.block{padding:72px 0}
 .bookgrid{display:grid;gap:34px;grid-template-columns:1fr}
 @media (min-width:900px){.bookgrid{grid-template-columns:1fr 1.1fr;gap:56px}}
 .driver-profile{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;margin:22px 0 18px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.driver-photo-button{display:block;padding:0;border:0;border-radius:16px;background:none;line-height:0;cursor:zoom-in}
+.driver-photo-button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
 .driver-profile img{width:112px;height:112px;border-radius:16px;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 24px rgba(15,42,36,.14);background:var(--night)}
 .driver-profile h4{font:800 1.35rem var(--display);margin:0 0 4px}
 .driver-profile p{color:var(--muted);font-size:.92rem}
 .driver-profile .badge{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:#fff2cf;color:#6d4b00;font-size:.78rem;font-weight:700}
 @media (max-width:420px){.driver-profile{grid-template-columns:92px 1fr}.driver-profile img{width:92px;height:92px}}
+.photo-dialog{position:fixed;inset:0;margin:auto;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);padding:48px 16px 16px;border:0;border-radius:20px;background:var(--card);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.photo-dialog::backdrop{background:rgba(10,26,22,.78);backdrop-filter:blur(3px)}
+.photo-dialog img{display:block;max-width:min(80vw,760px);max-height:78vh;border-radius:12px;object-fit:contain}
+.photo-dialog-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
 .who{display:grid;gap:12px;margin-top:26px}
 .who a,.who div{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}
 .who a:hover{border-color:var(--ink)}
@@ -298,7 +305,6 @@ footer b{color:#fff;font-family:var(--display)}
         <tbody id="routeBody"></tbody>
       </table>
     </div>
-    <span class="tag-sample">Sample prices and times. Replace with the real ones.</span>
   </div>
 </section>
 
@@ -307,7 +313,7 @@ footer b{color:#fff;font-family:var(--display)}
     <div class="eyebrow">Private tours from Siem Reap</div>
     <h2>Pick a day, we handle the roads.</h2>
     <p class="sub">Every tour starts at your hotel. Stop as long as you like at each temple. Change the plan on the day if the weather or your energy changes.</p>
-    <span class="tag-sample">Sample prices and times. Replace with the real ones.</span>
+    <!-- <span class="tag-sample">Sample prices and times. Replace with the real ones.</span> -->
 
     <div class="chips" role="group" aria-label="Filter tours">
       <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
@@ -355,18 +361,23 @@ footer b{color:#fff;font-family:var(--display)}
       <div>
         <h3 style="font-size:1.7rem">Talk to the driver</h3>
         <div class="driver-profile">
-          <img src="photos/driver.webp" alt="Keo Dara, private driver" width="112" height="112">
+          <button class="driver-photo-button" type="button" aria-label="View a larger photo of Keo Dara">
+            <img src="photos/driver.webp" alt="Keo Dara, private driver" width="112" height="112">
+          </button>
           <div>
             <h4>Keo Dara</h4>
             <p>Private driver and local guide<br>English-speaking · Siem Reap</p>
             <span class="badge">Available for bookings</span>
           </div>
         </div>
+        <dialog class="photo-dialog" id="driverPhotoDialog" aria-label="Photo of Keo Dara">
+          <button class="photo-dialog-close" type="button" aria-label="Close photo">&times;</button>
+          <img src="photos/driver.webp" alt="Keo Dara, private driver">
+        </dialog>
         <div class="who">
           <a href="#" id="lnkWa"><i>WhatsApp</i><span id="txtWa"></span></a>
           <a href="#" id="lnkFacebook" target="_blank" rel="noopener noreferrer"><i>Facebook</i><span>keo.dara.965</span></a>
         </div>
-        <p class="demo-flag" style="margin-top:14px">Demo contact details. Set the real ones in the CONFIG block at the bottom of this file.</p>
       </div>
 
       <form class="card" id="bookForm" autocomplete="off">
@@ -416,12 +427,12 @@ const CONFIG = {
    To use real photos, add  photo:"photos/angkor-wat.jpg"  to a tour or sight.
    The picture replaces the colour scene automatically. */
 const TOURS = [
-  {id:"sunrise", cat:"temples", title:"Angkor Wat", scene:"g-dawn", sym:"s-towers", time:"5:00–11:00", note:"Sunrise over the towers, then breakfast and the small circuit.", price:35},
+  {id:"sunrise", cat:"temples", title:"Angkor Wat", photo:"photos/sights/angkor-wat.webp", scene:"g-dawn", sym:"s-towers", time:"5:00–11:00", note:"Sunrise over the towers, then breakfast and the small circuit.", price:35},
   {id:"grand", hidden:true, cat:"temples", title:"Grand circuit", scene:"g-day", sym:"s-face", time:"8:00–16:00", note:"Preah Khan, Neak Pean, Ta Som and East Mebon in one long day.", price:40},
   {id:"bayon", hidden:true, cat:"temples", title:"Bayon and Ta Prohm", scene:"g-heat", sym:"s-face", time:"8:00–14:00", note:"The smiling faces and the temple held by giant tree roots.", price:38},
   {id:"srei", hidden:true, cat:"nature", title:"Banteay Srei and countryside", scene:"g-green", sym:"s-trees", time:"8:00–15:00", note:"Pink sandstone carvings, a landmine museum and rice-field villages.", price:48},
-  {id:"tonle", cat:"nature", title:"Tonle Sap floating village", scene:"g-water", sym:"s-lake", time:"13:00–18:00", note:"A boat ride through stilt houses, ending with sunset on the lake.", price:42},
-  {id:"kulen", cat:"far", title:"Phnom Kulen waterfall", scene:"g-green", sym:"s-trees", time:"7:00–16:00", note:"Cool jungle air, a river of carved lingas and a swim at the falls.", price:60},
+  {id:"tonle", cat:"nature", title:"Tonle Sap floating village", photo:"photos/sights/floating-village.webp", scene:"g-water", sym:"s-lake", time:"13:00–18:00", note:"A boat ride through stilt houses, ending with sunset on the lake.", price:42},
+  {id:"kulen", cat:"far", title:"Phnom Kulen waterfall", photo:"photos/sights/waterfall.webp", scene:"g-green", sym:"s-trees", time:"7:00–16:00", note:"Cool jungle air, a river of carved lingas and a swim at the falls.", price:60},
   {id:"beng", hidden:true, cat:"far", title:"Beng Mealea jungle temple", scene:"g-dusk", sym:"s-trees", time:"7:00–16:00", note:"A huge temple left half-fallen in the forest. Great for exploring.", price:65}
 ];
 const SIGHTS = [
@@ -458,6 +469,15 @@ const SHOW_CARD_META = false;
 
 /* ==== Rendering ==== */
 const $ = id => document.getElementById(id);
+const driverPhotoDialog = $("driverPhotoDialog");
+document.querySelector(".driver-photo-button").addEventListener("click", () => driverPhotoDialog.showModal());
+driverPhotoDialog.querySelector(".photo-dialog-close").addEventListener("click", () => driverPhotoDialog.close());
+driverPhotoDialog.addEventListener("keydown", e => {
+  if (e.key === "Escape") driverPhotoDialog.close();
+});
+driverPhotoDialog.addEventListener("click", e => {
+  if (e.target === driverPhotoDialog) driverPhotoDialog.close();
+});
 const scene = (t, cls) => {
   const photoClass = t.photo ? " has-photo" : "";
   const style = t.photo ? ` style="background-image:url('${t.photo}')"` : "";
